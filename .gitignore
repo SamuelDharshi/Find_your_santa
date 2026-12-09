@@ -1,0 +1,23 @@
+node_modules
+artifacts
+cache
+types
+fhevmTemp
+coverage
+deployments/localhost
+.env
+web/.next
+.e2e-wallets.json
+e2e/shots
+web/e2e/shots
+web/test-results
+web/e2e/flow.log
+sepolia-run.log
+
+# lockfiles and generated ABIs exceed the 900-line commit rule; regenerate with npm install / npm run sync-abi
+package-lock.json
+indexer/abis
+indexer/.ponder
+*.log
+web/e2e/shots
+.DS_Store
