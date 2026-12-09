@@ -1,0 +1,47 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@rainbow-me/rainbowkit": "^2.2.11",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-query": "^5.108.7",
+    "@zama-fhe/react-sdk": "^3.9.2",
+    "@zama-fhe/sdk": "^3.9.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "ethers": "^6.17.0",
+    "framer-motion": "^15.0.2",
+    "howler": "^2.2.4",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
+    "qrcode.react": "^4.2.0",
+    "radix-ui": "^1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.187.0",
+    "viem": "^2.58.10",
+    "wagmi": "^3.7.12",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
