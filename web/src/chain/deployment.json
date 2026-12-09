@@ -1,0 +1,12 @@
+{
+  "11155111": {
+    "token": "0x02c94f94902209558213D28AE23FAa97da6Bf389",
+    "almanac": "0x0c5BDFD319b0EFAD005b0Ba31866643cAc0fDb99",
+    "factory": "0xe6624234f9338D539226f81a89788AEB1C48DAeD",
+    "txs": {
+      "token": "0xd5d2e148621b4f006d334a6cd645de459453dea49f594fb1d4c98a16f4175def",
+      "almanac": "0x75a607dbe335382cc19aa13c295875163accfe2d59494d418c8f4ff4947e2c4e",
+      "factory": "0x16ab6b37c14b8015167711af68b47ab7d31d55ebf406c659fdffbaa552b36b91"
+    }
+  }
+}
