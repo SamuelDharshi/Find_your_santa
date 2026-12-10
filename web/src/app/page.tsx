@@ -18,6 +18,19 @@ const CHAPTERS = [
   { icon: Search, tag: "Chapter III", title: "Find your Santa", text: "Knock on a few doors. The footprints in the snow point the way." },
 ];
 
+const PITCH_STEPS = [
+  { t: "Gather", d: "Villagers claim a house." },
+  { t: "Shuffle", d: "The hat machine mixes sealed tags." },
+  { t: "Post Night", d: "Send an encrypted parcel." },
+  { t: "Hunt", d: "Knock on doors to find your Santa." },
+  { t: "Reveal", d: "Scores, prizes and titles." },
+];
+const PITCH_SECRETS = [
+  { t: "Who gives to whom", d: "An oblivious shuffle on encrypted values. Never decrypted." },
+  { t: "Parcel contents", d: "Coins and hints are encrypted in your browser until post night closes." },
+  { t: "Your hunt guesses", d: "Each guess is encrypted. The answer opens only for the guesser." },
+];
+
 export default function Landing() {
   const state = useRef<SceneState>({ scroll: 0, hold: 0, pointer: { x: 0, y: 0 } });
   const { scrollYProgress } = useScroll();
@@ -97,6 +110,31 @@ export default function Landing() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* pitch */}
+      <section className="relative z-10 mx-auto max-w-6xl px-5 py-20">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lantern">The pitch</p>
+        <h2 className="font-hero text-5xl sm:text-6xl">Secret Santa without a host who knows.</h2>
+        <p className="mt-4 max-w-2xl text-lg opacity-80">Normally someone draws the names, so someone sees every pair. Here the shuffle happens under encryption on Zama FHEVM. The loop is fair, public and unreadable, and each villager can open only their own recipient.</p>
+        <div className="mt-10 grid gap-4 md:grid-cols-5">
+          {PITCH_STEPS.map((st, i) => (
+            <motion.div key={st.t} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="rounded-2xl border border-white/10 bg-[#0d1230]/60 p-5 backdrop-blur-md">
+              <div className="num text-3xl text-lantern">{i + 1}</div>
+              <h3 className="mt-1 text-xl">{st.t}</h3>
+              <p className="mt-1 text-sm opacity-70">{st.d}</p>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {PITCH_SECRETS.map((x) => (
+            <div key={x.t} className="rounded-2xl border border-[#c8102e]/30 bg-[#c8102e]/10 p-5">
+              <h3 className="text-lg">{x.t}</h3><p className="mt-1 text-sm opacity-75">{x.d}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm opacity-70"><span className="text-lantern">Three ways to hunt:</span> higher or lower, yes or no, or steps along the loop. <span className="text-lantern">Titles:</span> Big Heart for thanking your Santa, Master Bluffer for a Santa nobody found.</p>
       </section>
 
       <Lights className="relative z-10 mx-auto max-w-6xl px-5 opacity-80" />
