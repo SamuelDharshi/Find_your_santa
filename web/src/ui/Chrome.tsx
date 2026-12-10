@@ -37,7 +37,7 @@ function Navbar({ home }: { home: boolean }) {
 }
 
 export function Chrome({ children }: { children: React.ReactNode }) {
-  const path = usePathname(); const home = path === "/";
+  const path = usePathname(); const home = path === "/" || path === "/pitch";
   useEffect(() => {
     applyMute();
     const go = () => { startMusic(); window.removeEventListener("pointerdown", go); };
