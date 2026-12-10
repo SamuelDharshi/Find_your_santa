@@ -42,9 +42,10 @@ export function Chrome({ children }: { children: React.ReactNode }) {
   const { address } = useAccount(); const home = path === "/" || path === "/pitch";
   useEffect(() => {
     applyMute();
-    const go = () => { startMusic(); window.removeEventListener("pointerdown", go); };
-    window.addEventListener("pointerdown", go);
-    return () => window.removeEventListener("pointerdown", go);
+    const ev = ["pointerdown", "keydown", "touchstart", "click"] as const;
+    const go = () => { startMusic(); ev.forEach((e) => window.removeEventListener(e, go)); };
+    ev.forEach((e) => window.addEventListener(e, go));
+    return () => ev.forEach((e) => window.removeEventListener(e, go));
   }, []);
   return (
     <>

@@ -14,7 +14,7 @@ function wav(notes: Note[], rate = 22050): string {
     const nlen = Math.floor(n.d * rate);
     for (let i = 0; i < nlen; i++) {
       const t = i / rate;
-      const env = Math.min(1, i / (rate * 0.005)) * Math.exp(-4 * (i / nlen));
+      const env = Math.min(1, i / (rate * 0.005)) * Math.exp(-1.6 * (i / nlen));
       let s: number;
       if (n.type === "noise") s = Math.random() * 2 - 1;
       else if (n.type === "tri") s = (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * n.f * t));
@@ -40,7 +40,7 @@ const HZ: Record<string, number> = { C: 523.25, D: 587.33, E: 659.25, F: 698.46,
 const TUNE: [string, number][] = [["E", 1], ["E", 1], ["E", 2], ["E", 1], ["E", 1], ["E", 2], ["E", 1], ["G", 1], ["C", 1.5], ["D", 0.5], ["E", 4],
   ["F", 1], ["F", 1], ["F", 1.5], ["F", 0.5], ["F", 1], ["E", 1], ["E", 1], ["E", 0.5], ["E", 0.5], ["E", 1], ["D", 1], ["D", 1], ["E", 1], ["D", 2], ["G", 2]];
 const BEAT = 0.3;
-const JINGLE: Note[] = TUNE.flatMap(([n, b]) => [{ f: HZ[n], d: b * BEAT, v: 0.28, type: "sine" as const }]);
+const JINGLE: Note[] = TUNE.flatMap(([n, b]) => [{ f: HZ[n], d: b * BEAT, v: 0.55, type: "sine" as const }]);
 const LOOP: Note[] = [...JINGLE, { f: 0, d: 0.9, v: 0 }];
 
 const DEFS: Record<string, Note[]> = {
@@ -75,7 +75,7 @@ export function play(name: keyof typeof DEFS) {
 }
 export function startMusic() {
   if (typeof window === "undefined" || music) return;
-  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.18 });
+  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.7 });
   if (!useSound.getState().muted) music.play();
 }
 export function applyMute() { Howler.mute(useSound.getState().muted); }
