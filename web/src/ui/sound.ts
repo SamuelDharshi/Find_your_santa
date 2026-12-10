@@ -35,6 +35,14 @@ function wav(notes: Note[], rate = 22050): string {
   return "data:audio/wav;base64," + btoa(bin);
 }
 
+/* Jingle Bells (public domain), chorus. [note, beats]; a bell-like pair of partials plays each note. */
+const HZ: Record<string, number> = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+const TUNE: [string, number][] = [["E", 1], ["E", 1], ["E", 2], ["E", 1], ["E", 1], ["E", 2], ["E", 1], ["G", 1], ["C", 1.5], ["D", 0.5], ["E", 4],
+  ["F", 1], ["F", 1], ["F", 1.5], ["F", 0.5], ["F", 1], ["E", 1], ["E", 1], ["E", 0.5], ["E", 0.5], ["E", 1], ["D", 1], ["D", 1], ["E", 1], ["D", 2], ["G", 2]];
+const BEAT = 0.3;
+const JINGLE: Note[] = TUNE.flatMap(([n, b]) => [{ f: HZ[n], d: b * BEAT, v: 0.28, type: "sine" as const }]);
+const LOOP: Note[] = [...JINGLE, { f: 0, d: 0.9, v: 0 }];
+
 const DEFS: Record<string, Note[]> = {
   crunch: [{ f: 0, d: 0.06, type: "noise", v: 0.25 }, { f: 0, d: 0.05, type: "noise", v: 0.18 }],
   knock: [{ f: 160, d: 0.07, type: "tri", v: 0.6 }, { f: 0, d: 0.05, v: 0 }, { f: 150, d: 0.08, type: "tri", v: 0.6 }],
@@ -42,9 +50,9 @@ const DEFS: Record<string, Note[]> = {
   bell: [{ f: 988, d: 0.25, v: 0.3 }, { f: 1318, d: 0.4, v: 0.25 }],
   win: [{ f: 523, d: 0.12 }, { f: 659, d: 0.12 }, { f: 784, d: 0.12 }, { f: 1046, d: 0.35 }],
   hoho: [{ f: 140, d: 0.16, type: "tri", v: 0.7 }, { f: 0, d: 0.06, v: 0 }, { f: 130, d: 0.16, type: "tri", v: 0.7 }, { f: 0, d: 0.06, v: 0 }, { f: 118, d: 0.3, type: "tri", v: 0.7 }],
+  jingle: JINGLE,
   oops: [{ f: 220, d: 0.18, type: "tri" }, { f: 170, d: 0.3, type: "tri" }],
 };
-const LOOP: Note[] = [262, 330, 392, 330, 294, 349, 440, 349].map((f) => ({ f, d: 0.6, v: 0.1, type: "sine" as const }));
 
 type SoundState = { muted: boolean; toggle: () => void };
 export const useSound = create<SoundState>((set, get) => ({
@@ -67,7 +75,7 @@ export function play(name: keyof typeof DEFS) {
 }
 export function startMusic() {
   if (typeof window === "undefined" || music) return;
-  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.25 });
+  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.18 });
   if (!useSound.getState().muted) music.play();
 }
 export function applyMute() { Howler.mute(useSound.getState().muted); }
