@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Find Your Santa — a confidential gift-loop game on Zama FHEVM",
   description: "A snow-globe village where every parcel visits every door, and only one door can open it.",
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#141B3C" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#5a0b17" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,16 +1,13 @@
 "use client";
 import { BackgroundVideo } from "@/ui/BackgroundVideo";
 import { Bauble, GiftCube, Parallax, Tilt } from "@/ui/Tilt3D";
-import { Holly, Wreath, Stocking, CandyCane, GiftBox, ChristmasCountdown } from "@/ui/Decor";
+import { Holly, Wreath, CandyCane, GiftBox } from "@/ui/Decor";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { ArrowRight, ExternalLink, Gift, Lock, Search, Snowflake } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, ExternalLink, Gift, Lock, Search } from "lucide-react";
 import { addrUrl, getDeployment, short, txUrl } from "@/chain";
-import { play } from "@/ui/sound";
 import { Lights } from "@/ui/Lights";
 
-type SceneState = { scroll: number; hold: number; pointer: { x: number; y: number } };
 
 const CHAPTERS = [
   { icon: Lock, tag: "Chapter I", title: "Santa draws the names", text: "The list is shuffled under encryption. Nobody sees it, not even the host." },
@@ -32,71 +29,32 @@ const PITCH_SECRETS = [
 ];
 
 export default function Landing() {
-  const state = useRef<SceneState>({ scroll: 0, hold: 0, pointer: { x: 0, y: 0 } });
-  const { scrollYProgress } = useScroll();
-  useMotionValueEvent(scrollYProgress, "change", (v) => { state.current.scroll = v; });
   const dep = getDeployment();
-
-  // press & hold to wake Santa: fills in 1.4s, drains when released, stays awake once full
-  const [pct, setPct] = useState(0);
-  const [awake, setAwake] = useState(false);
-  const holding = useRef(false);
-  const awakeRef = useRef(false);
-  useEffect(() => {
-    let raf = 0, last = performance.now();
-    const loop = (now: number) => {
-      const dt = (now - last) / 1000; last = now;
-      const h = state.current.hold;
-      const next = awakeRef.current ? 1 : holding.current ? Math.min(1, h + dt / 1.4) : Math.max(0, h - dt * 0.6);
-      if (next !== h) { state.current.hold = next; setPct(Math.round(next * 100)); }
-      if (next >= 1 && !awakeRef.current) { awakeRef.current = true; setAwake(true); play("hoho"); setTimeout(() => play("jingle"), 700); }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    const move = (e: PointerEvent) => { state.current.pointer = { x: (e.clientX / innerWidth) * 2 - 1, y: -((e.clientY / innerHeight) * 2 - 1) }; };
-    window.addEventListener("pointermove", move);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", move); };
-  }, []);
-  const down = () => { holding.current = true; };
-  const up = () => { holding.current = false; };
 
   return (
     <div className="relative">
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0b1230]">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#8f0b22]">
         <BackgroundVideo src="/video/santa-gift-night.mp4" loopEnd={17} />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070b22]/85 via-[#070b22]/35 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070b22]/80 to-transparent" />
+        <div className="absolute inset-0 bg-[#e0243a] opacity-60 mix-blend-color" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#8f0b22]/70 via-[#c8102e]/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#3d0510]/80 to-transparent" />
       </div>
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_80%_60%,rgba(255,170,60,0.18),transparent_55%),radial-gradient(ellipse_at_10%_0%,rgba(200,16,46,0.22),transparent_50%)]" />
 
       {/* hero */}
       <section className="relative z-10 mx-auto flex min-h-[94vh] max-w-6xl items-end px-5 pb-14 md:items-center md:pb-0">
         <div className="max-w-xl">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-lantern backdrop-blur">
-            <Snowflake size={14} /> Merry Christmas · <ChristmasCountdown />
-          </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="font-hero text-6xl leading-[0.95] sm:text-8xl">
-            Find your <span className="text-[#ff4157]">Santa.</span>
+            Find your <span className="text-white underline decoration-[#ffc857] decoration-4 underline-offset-8">Santa.</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-4 text-lg opacity-80">
             Hang the stockings. Hide a gift. Only one door can open the parcel.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              aria-label="Press and hold to wake Santa"
-              onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
-              onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") down(); }} onKeyUp={up}
-              className="hold-ring relative flex h-20 w-20 touch-none select-none items-center justify-center rounded-full p-1.5"
-              style={{ ["--p" as string]: pct }}>
-              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#141b3c] text-center text-[10px] font-extrabold uppercase leading-tight tracking-wider">
-                {awake ? "Ho ho ho!" : "Press & hold"}
-              </span>
-            </button>
             <Link href="/villages" className="btn">Play <ArrowRight size={18} /></Link>
             <Link href="/practice" className="btn btn-ghost">Try practice</Link>
           </motion.div>
-          <p className="mt-3 text-xs opacity-50">{awake ? "Santa is awake. Scroll to follow the sleigh." : "Hold the ring to wake him up."}</p>
         </div>
       </section>
 
@@ -117,7 +75,7 @@ export default function Landing() {
           {CHAPTERS.map((c, i) => (
             <Tilt key={c.title}><motion.div initial={{ opacity: 0, x: -56 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-90px" }}
               transition={{ duration: 0.65, delay: i * 0.05 }}
-              className="flex h-full gap-4 rounded-2xl border border-white/15 bg-[#0d1230]/65 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
+              className="flex h-full gap-4 rounded-2xl border border-white/35 bg-white/15 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8102e]/25 text-[#ff6b7c]"><c.icon size={22} /></span>
               <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lantern">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-70">{c.text}</p></div>
             </motion.div></Tilt>
@@ -133,7 +91,7 @@ export default function Landing() {
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           {PITCH_STEPS.map((st, i) => (
             <Tilt key={st.t}><motion.div initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="h-full rounded-2xl border border-white/15 bg-[#0d1230]/65 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
+              className="h-full rounded-2xl border border-white/35 bg-white/15 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
               <div className="num text-3xl text-lantern">{i + 1}</div>
               <h3 className="mt-1 text-xl">{st.t}</h3>
               <p className="mt-1 text-sm opacity-70">{st.d}</p>
@@ -173,7 +131,7 @@ export default function Landing() {
           <h2 className="font-hero text-4xl">Live on Sepolia</h2>
           <div className="mt-5 grid gap-3 md:max-w-[60%]">
             {([["Factory", dep.factory, dep.txs?.factory], ["Almanac", dep.almanac, dep.txs?.almanac], ["Snowcoin", dep.token, dep.txs?.token]] as const).map(([n, a, t]) => (
-              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0d1230]/60 px-4 py-3 text-sm backdrop-blur">
+              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/15 px-4 py-3 text-sm backdrop-blur">
                 <span className="font-display text-base">{n}</span>
                 <span className="num flex items-center gap-3 text-xs">
                   <a className="inline-flex items-center gap-1 underline-offset-4 hover:underline" href={addrUrl(a)} target="_blank" rel="noreferrer">{short(a)} <ExternalLink size={12} /></a>

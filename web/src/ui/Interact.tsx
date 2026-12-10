@@ -99,7 +99,7 @@ export function Notebook({ seat, nb }: { seat: number | null; nb: ReturnType<typ
 }
 
 /* ------------------------------------------------------------------ Parcel builder */
-const PAPERS = [["#d7374a", "Berry"], ["#1f7a5c", "Pine"], ["#ffc857", "Lantern"], ["#8fd3f4", "Frost"]] as const;
+const PAPERS = [["#d7374a", "Berry"], ["#1f7a5c", "Pine"], ["#ffc857", "Lantern"], ["#fff1f2", "Frost"]] as const;
 
 export function ParcelBuilder({ balance, onSend, busy, disabled }: {
   balance: bigint | null; busy: boolean; disabled: boolean;

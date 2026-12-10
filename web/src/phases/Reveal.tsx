@@ -68,7 +68,7 @@ export function Reveal({ room, seat, refresh }: PhaseProps) {
   const share = () => {
     const c = canvasRef.current!; const ctx = c.getContext("2d")!;
     c.width = 900; c.height = 520;
-    ctx.fillStyle = "#141b3c"; ctx.fillRect(0, 0, 900, 520);
+    ctx.fillStyle = "#5a0b17"; ctx.fillRect(0, 0, 900, 520);
     ctx.fillStyle = "#f6f1e7"; ctx.font = "700 40px sans-serif"; ctx.fillText("Find Your Santa", 40, 70);
     ctx.font = "24px sans-serif"; ctx.fillStyle = "#ffc857";
     ctx.fillText(`Village ${short(room.address)} · ${n} villagers`, 40, 110);
@@ -76,7 +76,7 @@ export function Reveal({ room, seat, refresh }: PhaseProps) {
     const p = (i: number) => [cx + R * Math.cos((i / n) * 2 * Math.PI - Math.PI / 2), cy + R * Math.sin((i / n) * 2 * Math.PI - Math.PI / 2)];
     ctx.strokeStyle = "#d7374a"; ctx.lineWidth = 4;
     ribbon.forEach((e) => { const [x1, y1] = p(e.from), [x2, y2] = p(e.to); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); });
-    for (let i = 0; i < n; i++) { const [x, y] = p(i); ctx.fillStyle = "#ffc857"; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill(); ctx.fillStyle = "#141b3c"; ctx.font = "700 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(i), x, y + 5); }
+    for (let i = 0; i < n; i++) { const [x, y] = p(i); ctx.fillStyle = "#ffc857"; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill(); ctx.fillStyle = "#5a0b17"; ctx.font = "700 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(i), x, y + 5); }
     ctx.textAlign = "left"; ctx.fillStyle = "#f6f1e7"; ctx.font = "22px sans-serif";
     const top = rv.points.map((pt, i) => [i, pt] as const).sort((a, b) => Number(b[1] - a[1])).slice(0, 5);
     top.forEach(([i, pt], k) => ctx.fillText(`${k + 1}. house ${i} — ${pt} pts`, 40, 190 + k * 40));
