@@ -1,5 +1,5 @@
 /** A string of twinkling Christmas lights (pure CSS), used as a festive divider. */
-const COLORS = ["#ff3b4f", "#ffc857", "#5ad1ff", "#7dff9a", "#ff8ad8"];
+const COLORS = ["#e0243a", "#ffc857", "#ffffff", "#2fa566", "#ff8fa0"];
 export function Lights({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none flex w-full justify-between overflow-hidden ${className}`}>
