@@ -16,7 +16,7 @@ const wagmiConfig = getDefaultConfig({
   appName: "Find Your Santa",
   // WalletConnect needs a real project id for mobile wallets; injected wallets (MetaMask etc.) work without it.
   projectId: process.env.NEXT_PUBLIC_WC_PROJECT_ID ?? "find-your-santa-dev",
-  wallets: [{ groupName: "Popular", wallets: [metaMaskWallet, rainbowWallet, coinbaseWallet, walletConnectWallet, injectedWallet] }],
+  wallets: [{ groupName: "Popular", wallets: [injectedWallet, metaMaskWallet, rainbowWallet, coinbaseWallet, walletConnectWallet] }],
   chains: [sepolia],
   transports: { [sepolia.id]: http(RPC_URL) },
   ssr: true,
