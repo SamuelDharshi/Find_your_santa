@@ -68,6 +68,7 @@ export default function Landing() {
         </Parallax>
       </div>
 
+      <div className="relative z-10 bg-gradient-to-b from-[#8f0b22]/35 via-[#8f0b22]/55 to-[#8f0b22]/70 backdrop-blur-[2px]">
       {/* story */}
       <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-5 pt-16"><Holly /><h2 className="font-hero text-4xl sm:text-5xl">How the night works</h2><CandyCane size={30} className="hidden sm:block" /></div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24">
@@ -155,6 +156,7 @@ export default function Landing() {
         <div className="mx-auto flex max-w-6xl justify-between px-5 pb-4 text-xs opacity-50"><span>© Find Your Santa</span><span>Zama FHEVM · Sepolia</span></div>
         <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-white/[0.06]">Find Your Santa</div>
       </footer>
+      </div>
     </div>
   );
 }
