@@ -68,6 +68,7 @@ export default function Landing() {
         </Parallax>
       </div>
 
+      <div className="relative z-10 bg-white text-[#3a0a12]">
       {/* story */}
       <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-5 pt-16"><Holly /><h2 className="font-hero text-4xl sm:text-5xl">How the night works</h2><CandyCane size={30} className="hidden sm:block" /></div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24">
@@ -75,9 +76,9 @@ export default function Landing() {
           {CHAPTERS.map((c, i) => (
             <Tilt key={c.title}><motion.div initial={{ opacity: 0, x: -56 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-90px" }}
               transition={{ duration: 0.65, delay: i * 0.05 }}
-              className="flex h-full gap-4 rounded-2xl border border-white/35 bg-white/15 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8102e]/25 text-[#ff6b7c]"><c.icon size={22} /></span>
-              <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lantern">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-70">{c.text}</p></div>
+              className="flex h-full gap-4 rounded-2xl border border-[#c8102e]/25 bg-white p-5 shadow-[0_14px_0_rgba(200,16,46,.12)] ">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8102e] text-white"><c.icon size={22} /></span>
+              <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#c8102e]">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-70">{c.text}</p></div>
             </motion.div></Tilt>
           ))}
         </div>
@@ -85,14 +86,14 @@ export default function Landing() {
 
       {/* pitch */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-20">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lantern">The pitch</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c8102e]">The pitch</p>
         <h2 className="font-hero text-5xl sm:text-6xl">Secret Santa without a host who knows.</h2>
         <p className="mt-4 max-w-2xl text-lg opacity-80">Normally someone draws the names, so someone sees every pair. Here the shuffle happens under encryption on Zama FHEVM. The loop is fair, public and unreadable, and each villager can open only their own recipient.</p>
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           {PITCH_STEPS.map((st, i) => (
             <Tilt key={st.t}><motion.div initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="h-full rounded-2xl border border-white/35 bg-white/15 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
-              <div className="num text-3xl text-lantern">{i + 1}</div>
+              className="h-full rounded-2xl border border-[#c8102e]/25 bg-white p-5 shadow-[0_14px_0_rgba(200,16,46,.12)] ">
+              <div className="num text-3xl text-[#c8102e]">{i + 1}</div>
               <h3 className="mt-1 text-xl">{st.t}</h3>
               <p className="mt-1 text-sm opacity-70">{st.d}</p>
             </motion.div></Tilt>
@@ -100,15 +101,15 @@ export default function Landing() {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {PITCH_SECRETS.map((x) => (
-            <div key={x.t} className="rounded-2xl border border-[#c8102e]/30 bg-[#c8102e]/10 p-5">
+            <div key={x.t} className="rounded-2xl border border-[#c8102e]/40 bg-[#fff0f2] p-5">
               <h3 className="text-lg">{x.t}</h3><p className="mt-1 text-sm opacity-75">{x.d}</p>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm opacity-70"><span className="text-lantern">Three ways to hunt:</span> higher or lower, yes or no, or steps along the loop. <span className="text-lantern">Titles:</span> Big Heart for thanking your Santa, Master Bluffer for a Santa nobody found.</p>
+        <p className="mt-6 text-sm opacity-70"><span className="text-[#c8102e]">Three ways to hunt:</span> higher or lower, yes or no, or steps along the loop. <span className="text-[#c8102e]">Titles:</span> Big Heart for thanking your Santa, Master Bluffer for a Santa nobody found.</p>
       </section>
 
-      <Lights className="relative z-10 mx-auto max-w-6xl px-5 opacity-80" />
+      <Lights className="mx-auto max-w-6xl px-5" />
 
       {/* built with */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-16">
@@ -116,11 +117,11 @@ export default function Landing() {
         <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
           <a href="https://www.zama.org" target="_blank" rel="noreferrer" aria-label="Zama">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/zama-wordmark-white.svg" alt="Zama" height={26} className="h-7 w-auto" />
+            <img src="/sponsors/zama-wordmark-white.svg" alt="Zama" height={26} className="h-7 w-auto brightness-0" />
           </a>
           <a href="https://ethereum.org" target="_blank" rel="noreferrer" aria-label="Ethereum" className="flex items-center gap-2 font-display text-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/ethereum.svg" alt="" width={22} height={22} /> Sepolia
+            <img src="/sponsors/ethereum.svg" alt="" width={22} height={22} className="brightness-0" /> Sepolia
           </a>
         </div>
       </section>
@@ -131,7 +132,7 @@ export default function Landing() {
           <h2 className="font-hero text-4xl">Live on Sepolia</h2>
           <div className="mt-5 grid gap-3 md:max-w-[60%]">
             {([["Factory", dep.factory, dep.txs?.factory], ["Almanac", dep.almanac, dep.txs?.almanac], ["Snowcoin", dep.token, dep.txs?.token]] as const).map(([n, a, t]) => (
-              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/15 px-4 py-3 text-sm backdrop-blur">
+              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#c8102e]/20 bg-white px-4 py-3 text-sm ">
                 <span className="font-display text-base">{n}</span>
                 <span className="num flex items-center gap-3 text-xs">
                   <a className="inline-flex items-center gap-1 underline-offset-4 hover:underline" href={addrUrl(a)} target="_blank" rel="noreferrer">{short(a)} <ExternalLink size={12} /></a>
@@ -153,8 +154,9 @@ export default function Landing() {
 
       <footer className="relative z-10 overflow-hidden pt-10">
         <div className="mx-auto flex max-w-6xl justify-between px-5 pb-4 text-xs opacity-50"><span>© Find Your Santa</span><span>Zama FHEVM · Sepolia</span></div>
-        <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-white/[0.06]">Find Your Santa</div>
+        <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-[#c8102e]/[0.10]">Find Your Santa</div>
       </footer>
+      </div>
     </div>
   );
 }
