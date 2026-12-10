@@ -1,16 +1,15 @@
 "use client";
+import { Bauble, GiftCube, Parallax, Tilt } from "@/ui/Tilt3D";
 import { Holly, Wreath, Stocking, CandyCane, GiftBox, ChristmasCountdown } from "@/ui/Decor";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowRight, ExternalLink, Gift, Lock, Search, Snowflake } from "lucide-react";
 import { addrUrl, getDeployment, short, txUrl } from "@/chain";
 import { play } from "@/ui/sound";
 import { Lights } from "@/ui/Lights";
-import type { SceneState } from "@/scene/SantaScene";
 
-const SantaScene = dynamic(() => import("@/scene/SantaScene"), { ssr: false });
+type SceneState = { scroll: number; hold: number; pointer: { x: number; y: number } };
 
 const CHAPTERS = [
   { icon: Lock, tag: "Chapter I", title: "Santa draws the names", text: "The list is shuffled under encryption. Nobody sees it, not even the host." },
@@ -62,9 +61,12 @@ export default function Landing() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none fixed inset-0 z-0"><SantaScene state={state} /></div>
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0b1230]">
+        <video className="h-full w-full object-cover" src="/video/santa-gift-night.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#070b22]/85 via-[#070b22]/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070b22]/80 to-transparent" />
+      </div>
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_80%_60%,rgba(255,170,60,0.18),transparent_55%),radial-gradient(ellipse_at_10%_0%,rgba(200,16,46,0.22),transparent_50%)]" />
-      <div aria-hidden className="pointer-events-none absolute left-3 top-16 z-10 hidden gap-3 md:flex"><Stocking /><Stocking color="#1f8a4c" size={52} /><Stocking size={58} /></div>
 
       {/* hero */}
       <section className="relative z-10 mx-auto flex min-h-[94vh] max-w-6xl items-end px-5 pb-14 md:items-center md:pb-0">
@@ -97,17 +99,27 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* floating 3D ornaments */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[94vh] md:block">
+        <Parallax depth={26} className="absolute inset-0">
+          <Bauble color="#d7263d" size={96} className="right-[9%] top-[22%]" />
+          <Bauble color="#ffc857" size={64} delay={1} className="right-[24%] top-[12%]" />
+          <Bauble color="#2fa566" size={78} delay={2} className="right-[4%] top-[52%]" />
+          <GiftCube size={92} className="right-[18%] top-[64%]" />
+        </Parallax>
+      </div>
+
       {/* story */}
       <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-5 pt-16"><Holly /><h2 className="font-hero text-4xl sm:text-5xl">How the night works</h2><CandyCane size={30} className="hidden sm:block" /></div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24">
         <div className="grid gap-6 md:max-w-[46%]">
           {CHAPTERS.map((c, i) => (
-            <motion.div key={c.title} initial={{ opacity: 0, x: -56, rotateY: -14 }} whileInView={{ opacity: 1, x: 0, rotateY: 0 }} viewport={{ once: true, margin: "-90px" }}
-              transition={{ duration: 0.65, delay: i * 0.05 }} whileHover={{ y: -4 }}
-              className="flex gap-4 rounded-2xl border border-white/10 bg-[#0d1230]/60 p-5 backdrop-blur-md">
+            <Tilt key={c.title}><motion.div initial={{ opacity: 0, x: -56 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.65, delay: i * 0.05 }}
+              className="flex h-full gap-4 rounded-2xl border border-white/15 bg-[#0d1230]/65 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8102e]/25 text-[#ff6b7c]"><c.icon size={22} /></span>
               <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lantern">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-70">{c.text}</p></div>
-            </motion.div>
+            </motion.div></Tilt>
           ))}
         </div>
       </section>
@@ -119,12 +131,12 @@ export default function Landing() {
         <p className="mt-4 max-w-2xl text-lg opacity-80">Normally someone draws the names, so someone sees every pair. Here the shuffle happens under encryption on Zama FHEVM. The loop is fair, public and unreadable, and each villager can open only their own recipient.</p>
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           {PITCH_STEPS.map((st, i) => (
-            <motion.div key={st.t} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="rounded-2xl border border-white/10 bg-[#0d1230]/60 p-5 backdrop-blur-md">
+            <Tilt key={st.t}><motion.div initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="h-full rounded-2xl border border-white/15 bg-[#0d1230]/65 p-5 shadow-[0_20px_40px_rgba(0,0,0,.45)] backdrop-blur-md">
               <div className="num text-3xl text-lantern">{i + 1}</div>
               <h3 className="mt-1 text-xl">{st.t}</h3>
               <p className="mt-1 text-sm opacity-70">{st.d}</p>
-            </motion.div>
+            </motion.div></Tilt>
           ))}
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
