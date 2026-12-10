@@ -33,12 +33,10 @@ export default function Landing() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#1a0a0e]">
         <BackgroundVideo src="/video/santa-gift-night.mp4" loopEnd={17} />
-        <div className="absolute inset-0 bg-[#e0243a] opacity-30 mix-blend-color" />
-        <div className="absolute inset-0 bg-white/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/25 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_80%_60%,rgba(255,170,60,0.18),transparent_55%),radial-gradient(ellipse_at_10%_0%,rgba(200,16,46,0.22),transparent_50%)]" />
 
@@ -46,7 +44,7 @@ export default function Landing() {
       <section className="relative z-10 mx-auto flex min-h-[94vh] max-w-6xl items-end px-5 pb-14 md:items-center md:pb-0">
         <div className="max-w-xl">
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="font-hero text-6xl leading-[0.95] sm:text-8xl">
-            Find your <span className="text-[#c8102e] underline decoration-[#ffc857] decoration-4 underline-offset-8">Santa.</span>
+            Find your <span className="text-white underline decoration-[#ffc857] decoration-4 underline-offset-8">Santa.</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-4 text-lg opacity-80">
             Hang the stockings. Hide a gift. Only one door can open the parcel.
@@ -69,7 +67,7 @@ export default function Landing() {
         </Parallax>
       </div>
 
-      <div className="relative z-10 bg-gradient-to-b from-white/30 via-white/60 to-white/80 backdrop-blur-[2px]">
+      <div className="relative z-10 bg-gradient-to-b from-black/15 via-black/45 to-black/60 backdrop-blur-[2px]">
       {/* story */}
       <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-5 pt-16"><Holly /><h2 className="font-hero text-4xl sm:text-5xl">How the night works</h2><CandyCane size={30} className="hidden sm:block" /></div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24">
@@ -87,7 +85,7 @@ export default function Landing() {
 
       {/* pitch */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-20">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c8102e]">The pitch</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#ffc857]">The pitch</p>
         <h2 className="font-hero text-5xl sm:text-6xl">Secret Santa without a host who knows.</h2>
         <p className="mt-4 max-w-2xl text-lg opacity-80">Normally someone draws the names, so someone sees every pair. Here the shuffle happens under encryption on Zama FHEVM. The loop is fair, public and unreadable, and each villager can open only their own recipient.</p>
         <div className="mt-10 grid gap-4 md:grid-cols-5">
@@ -102,12 +100,12 @@ export default function Landing() {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {PITCH_SECRETS.map((x) => (
-            <div key={x.t} className="rounded-2xl border border-[#c8102e]/30 bg-[#c8102e]/10 p-5">
+            <div key={x.t} className="rounded-2xl border border-white/40 bg-white/15 p-5">
               <h3 className="text-lg">{x.t}</h3><p className="mt-1 text-sm opacity-75">{x.d}</p>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm opacity-70"><span className="text-[#c8102e]">Three ways to hunt:</span> higher or lower, yes or no, or steps along the loop. <span className="text-[#c8102e]">Titles:</span> Big Heart for thanking your Santa, Master Bluffer for a Santa nobody found.</p>
+        <p className="mt-6 text-sm opacity-70"><span className="text-[#ffc857]">Three ways to hunt:</span> higher or lower, yes or no, or steps along the loop. <span className="text-[#ffc857]">Titles:</span> Big Heart for thanking your Santa, Master Bluffer for a Santa nobody found.</p>
       </section>
 
       <Lights className="relative z-10 mx-auto max-w-6xl px-5 opacity-80" />
@@ -118,11 +116,11 @@ export default function Landing() {
         <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
           <a href="https://www.zama.org" target="_blank" rel="noreferrer" aria-label="Zama">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/zama-wordmark-white.svg" alt="Zama" height={26} className="h-7 w-auto brightness-0" />
+            <img src="/sponsors/zama-wordmark-white.svg" alt="Zama" height={26} className="h-7 w-auto" />
           </a>
           <a href="https://ethereum.org" target="_blank" rel="noreferrer" aria-label="Ethereum" className="flex items-center gap-2 font-display text-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/ethereum.svg" alt="" width={22} height={22} className="brightness-0" /> Sepolia
+            <img src="/sponsors/ethereum.svg" alt="" width={22} height={22}  /> Sepolia
           </a>
         </div>
       </section>
@@ -155,7 +153,7 @@ export default function Landing() {
 
       <footer className="relative z-10 overflow-hidden pt-10">
         <div className="mx-auto flex max-w-6xl justify-between px-5 pb-4 text-xs opacity-50"><span>© Find Your Santa</span><span>Zama FHEVM · Sepolia</span></div>
-        <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-[#c8102e]/10">Find Your Santa</div>
+        <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-white/[0.07]">Find Your Santa</div>
       </footer>
       </div>
     </div>
