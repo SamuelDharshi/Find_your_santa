@@ -12,8 +12,8 @@ export function Card({ children, className = "", night = false }: { children: Re
 }
 export function Badge({ children, tone = "lantern" }: { children: ReactNode; tone?: "lantern" | "berry" | "pine" | "frost" | "mute" }) {
   const c = {
-    lantern: "bg-lantern/25 text-[#7a5200] border-lantern", berry: "bg-berry/15 text-berry border-berry/50",
-    pine: "bg-pine/15 text-pine border-pine/50", frost: "bg-frost/30 text-[#1a5878] border-frost", mute: "bg-black/5 text-midnight/60 border-midnight/15",
+    lantern: "bg-lantern text-[#4a0a14] border-lantern", berry: "bg-white text-[#b30f29] border-white",
+    pine: "bg-white text-[#14553f] border-white", frost: "bg-white text-[#b30f29] border-white", mute: "bg-white/80 text-[#4a0a14] border-white",
   }[tone];
   return <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${c}`}>{children}</span>;
 }

@@ -2,7 +2,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /* ------------------------------------------------------------------ Villager (generated from an address) */
-const SCARVES = ["#d7374a", "#1f7a5c", "#ffc857", "#8fd3f4", "#b56cd6", "#f08a4b"];
+const SCARVES = ["#d7374a", "#1f7a5c", "#ffc857", "#fff1f2", "#b56cd6", "#f08a4b"];
 const SKIN = ["#f2c9a5", "#e0a97a", "#c98b5e", "#a56a43", "#7a4a2d", "#f7dcc0"];
 const HATS = ["beanie", "tall", "bobble", "ears", "flat"] as const;
 
@@ -26,12 +26,12 @@ export function Villager({ address, size = 48, title }: { address: string; size?
       {t.hat === "bobble" && <><path d="M12 32 Q32 4 52 32Z" fill={t.hatColor} /><circle cx="32" cy="8" r="5" fill="#fff" /><rect x="11" y="30" width="42" height="7" rx="3" fill="#fff" /></>}
       {t.hat === "ears" && <><circle cx="16" cy="22" r="7" fill={t.hatColor} /><circle cx="48" cy="22" r="7" fill={t.hatColor} /><path d="M12 32 Q32 12 52 32Z" fill={t.hatColor} /></>}
       {t.hat === "flat" && <><ellipse cx="32" cy="28" rx="22" ry="6" fill={t.hatColor} /><path d="M18 28 Q32 14 46 28Z" fill={t.hatColor} /></>}
-      {t.eyes === 0 && <><circle cx="25" cy="40" r="2.4" fill="#141b3c" /><circle cx="39" cy="40" r="2.4" fill="#141b3c" /></>}
-      {t.eyes === 1 && <><path d="M22 40 Q25 37 28 40" stroke="#141b3c" strokeWidth="2" fill="none" /><path d="M36 40 Q39 37 42 40" stroke="#141b3c" strokeWidth="2" fill="none" /></>}
-      {t.eyes === 2 && <><circle cx="25" cy="40" r="3.2" fill="#fff" /><circle cx="39" cy="40" r="3.2" fill="#fff" /><circle cx="25" cy="40" r="1.6" fill="#141b3c" /><circle cx="39" cy="40" r="1.6" fill="#141b3c" /></>}
-      {t.mouth === 0 && <path d="M27 48 Q32 53 37 48" stroke="#141b3c" strokeWidth="2" fill="none" strokeLinecap="round" />}
+      {t.eyes === 0 && <><circle cx="25" cy="40" r="2.4" fill="#5a0b17" /><circle cx="39" cy="40" r="2.4" fill="#5a0b17" /></>}
+      {t.eyes === 1 && <><path d="M22 40 Q25 37 28 40" stroke="#5a0b17" strokeWidth="2" fill="none" /><path d="M36 40 Q39 37 42 40" stroke="#5a0b17" strokeWidth="2" fill="none" /></>}
+      {t.eyes === 2 && <><circle cx="25" cy="40" r="3.2" fill="#fff" /><circle cx="39" cy="40" r="3.2" fill="#fff" /><circle cx="25" cy="40" r="1.6" fill="#5a0b17" /><circle cx="39" cy="40" r="1.6" fill="#5a0b17" /></>}
+      {t.mouth === 0 && <path d="M27 48 Q32 53 37 48" stroke="#5a0b17" strokeWidth="2" fill="none" strokeLinecap="round" />}
       {t.mouth === 1 && <ellipse cx="32" cy="49" rx="3" ry="2.4" fill="#8e1f2d" />}
-      {t.mouth === 2 && <path d="M28 49 L36 49" stroke="#141b3c" strokeWidth="2" strokeLinecap="round" />}
+      {t.mouth === 2 && <path d="M28 49 L36 49" stroke="#5a0b17" strokeWidth="2" strokeLinecap="round" />}
       <circle cx="21" cy="45" r="3" fill="#f27c8a" opacity=".5" /><circle cx="43" cy="45" r="3" fill="#f27c8a" opacity=".5" />
     </svg>
   );
@@ -48,9 +48,9 @@ export function Pip({ line, mood = "calm", size = 84 }: { line: ReactNode; mood?
         <ellipse cx="40" cy="52" rx="24" ry="22" fill="#fff" />
         <path d="M18 62 Q40 80 62 62 L58 70 Q40 84 22 70Z" fill="#d7374a" />
         <path d="M24 34 h32 l-3 -8 h-26z" fill="#1f7a5c" /><circle cx="56" cy="24" r="4" fill="#ffc857" />
-        {mood === "oops" ? <><path d="M29 48 l7 4 M51 48 l-7 4" stroke="#141b3c" strokeWidth="2.4" strokeLinecap="round" /></> : <><circle cx="31" cy="49" r="3" fill="#141b3c" /><circle cx="49" cy="49" r="3" fill="#141b3c" /></>}
+        {mood === "oops" ? <><path d="M29 48 l7 4 M51 48 l-7 4" stroke="#5a0b17" strokeWidth="2.4" strokeLinecap="round" /></> : <><circle cx="31" cy="49" r="3" fill="#5a0b17" /><circle cx="49" cy="49" r="3" fill="#5a0b17" /></>}
         <ellipse cx="40" cy="56" rx="3" ry="2" fill="#f27c8a" />
-        {mood === "happy" ? <path d="M33 61 Q40 68 47 61" stroke="#141b3c" strokeWidth="2" fill="none" strokeLinecap="round" /> : <path d="M36 62 Q40 64 44 62" stroke="#141b3c" strokeWidth="2" fill="none" strokeLinecap="round" />}
+        {mood === "happy" ? <path d="M33 61 Q40 68 47 61" stroke="#5a0b17" strokeWidth="2" fill="none" strokeLinecap="round" /> : <path d="M36 62 Q40 64 44 62" stroke="#5a0b17" strokeWidth="2" fill="none" strokeLinecap="round" />}
       </svg>
       <div className="paper relative max-w-sm px-4 py-2 text-sm font-semibold"><span className="relative z-10">{line}</span></div>
     </div>

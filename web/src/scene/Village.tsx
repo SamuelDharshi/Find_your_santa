@@ -44,7 +44,7 @@ export function Village({ slots, players, me = -1, lit = [], dark = {}, selected
             <marker id="rib" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d7374a" /></marker>
           </defs>
           {/* snow globe */}
-          <circle cx={C} cy={C} r={285} fill="#1b2352" stroke="#8fd3f4" strokeWidth="6" opacity=".95" />
+          <circle cx={C} cy={C} r={285} fill="#a30f28" stroke="#fff1f2" strokeWidth="6" opacity=".95" />
           <ellipse cx={C} cy={C + 20} rx={262} ry={252} fill="url(#ground)" />
           {/* path ring */}
           <circle cx={C} cy={C} r={R} fill="none" stroke="#e6dccb" strokeWidth={hw * 0.5} opacity=".7" />
@@ -80,13 +80,13 @@ export function Village({ slots, players, me = -1, lit = [], dark = {}, selected
                   <rect x={-hw / 2} y={-hh / 2} width={hw} height={hh} rx="4" fill={who ? (isMe ? "#ffe3a3" : "#f3d9b8") : "#e9e4d8"} stroke={isSel ? "#d7374a" : isMe ? "#ffc857" : "#b99b76"} strokeWidth={isSel ? 4 : 2} />
                   <path d={`M${-hw / 2 - 5} ${-hh / 2 + 1} L0 ${-hh / 2 - hh * 0.55} L${hw / 2 + 5} ${-hh / 2 + 1}Z`} fill={who ? "#d7374a" : "#b8b2a4"} />
                   <rect x={-hw * 0.12} y={hh * 0.02} width={hw * 0.24} height={hh * 0.46} rx="2" fill="#7a4e2b" />
-                  <rect x={hw * 0.18} y={-hh * 0.3} width={hw * 0.22} height={hh * 0.26} rx="2" fill={litNow ? "#ffc857" : "#394a7d"} className={litNow ? "flicker" : ""} />
-                  <rect x={-hw * 0.4} y={-hh * 0.3} width={hw * 0.22} height={hh * 0.26} rx="2" fill={litNow ? "#ffc857" : "#394a7d"} className={litNow ? "flicker" : ""} />
-                  <text y={hh * 0.45} textAnchor="middle" fontSize={Math.max(9, hw * 0.28)} fontWeight="800" fill="#141b3c" style={{ fontFamily: "var(--font-fredoka)" }}>{i}</text>
+                  <rect x={hw * 0.18} y={-hh * 0.3} width={hw * 0.22} height={hh * 0.26} rx="2" fill={litNow ? "#ffc857" : "#c8102e"} className={litNow ? "flicker" : ""} />
+                  <rect x={-hw * 0.4} y={-hh * 0.3} width={hw * 0.22} height={hh * 0.26} rx="2" fill={litNow ? "#ffc857" : "#c8102e"} className={litNow ? "flicker" : ""} />
+                  <text y={hh * 0.45} textAnchor="middle" fontSize={Math.max(9, hw * 0.28)} fontWeight="800" fill="#5a0b17" style={{ fontFamily: "var(--font-fredoka)" }}>{i}</text>
                 </motion.g>
                 {who && <g transform={`translate(${-hw * 0.42} ${-hh * 1.35}) scale(${hw / 64 * 0.9})`}><foreignObject width="64" height="64"><Villager address={who} size={64} /></foreignObject></g>}
                 {sealedNames && who && (
-                  <motion.rect x={-hw * 0.4} y={hh * 0.62} width={hw * 0.8} height={hw * 0.28} rx="2" fill="#8fd3f4" stroke="#1a5878"
+                  <motion.rect x={-hw * 0.4} y={hh * 0.62} width={hw * 0.8} height={hw * 0.28} rx="2" fill="#fff1f2" stroke="#e23b52"
                     animate={{ rotate: [0, 160, 340, 520, 720], y: [0, -6, 4, -3, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: (i % 7) * 0.12 }} />
                 )}
                 {marks[i] && <text y={-hh * 1.55} textAnchor="middle" fontSize="15" fontWeight="800" fill="#d7374a">{marks[i]}</text>}
@@ -99,7 +99,7 @@ export function Village({ slots, players, me = -1, lit = [], dark = {}, selected
             <motion.g animate={{ rotate: 360 }} transition={{ duration: 7, repeat: Infinity, ease: "linear" }} style={{ originX: `${C}px`, originY: `${C}px`, transformBox: "view-box" } as never}>
               <g transform={`translate(${C} ${C - R + hw * 0.65})`}>
                 <rect x="-16" y="-10" width="32" height="14" rx="3" fill="#1f7a5c" /><rect x="-12" y="-18" width="14" height="9" rx="2" fill="#d7374a" /><rect x="2" y="-16" width="10" height="7" rx="2" fill="#ffc857" />
-                <circle cx="-9" cy="6" r="5" fill="#141b3c" /><circle cx="9" cy="6" r="5" fill="#141b3c" />
+                <circle cx="-9" cy="6" r="5" fill="#5a0b17" /><circle cx="9" cy="6" r="5" fill="#5a0b17" />
               </g>
             </motion.g>
           )}
