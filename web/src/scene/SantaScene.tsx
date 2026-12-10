@@ -18,13 +18,11 @@ function Santa({ state }: { state: MutableRefObject<SceneState> }) {
   const belly = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime, a = state.current.hold, p = state.current.pointer;
-    const beat = t * (3.2 + a * 2.4);
-    if (arm.current) arm.current.rotation.z = 1.9 + Math.sin(beat) * (0.12 + a * 0.2);
-    if (armL.current) armL.current.rotation.z = -1.9 - Math.sin(beat + 1.6) * (0.12 + a * 0.2);
-    if (hop.current) { hop.current.position.y = Math.abs(Math.sin(beat * 0.5)) * (0.08 + a * 0.1); hop.current.rotation.z = Math.sin(beat * 0.5) * 0.05; }
+    if (arm.current) arm.current.rotation.z = 2.5 + Math.sin(t * (3 + a * 3)) * (0.14 + a * 0.2); // friendly wave
+    if (armL.current) armL.current.rotation.z = -0.5 + Math.sin(t * 2) * 0.03; // holds the reins
     if (head.current) { head.current.rotation.y += (p.x * 0.5 - head.current.rotation.y) * 0.08; head.current.rotation.x += (-p.y * 0.2 - head.current.rotation.x) * 0.08; }
     if (belly.current) belly.current.scale.y = 1 + Math.sin(t * (2 + a * 5)) * 0.015 * (1 + a * 3);
-    if (root.current) root.current.rotation.y = Math.sin(t * 0.4) * 0.12 + state.current.scroll * 0.9;
+    if (root.current) root.current.rotation.y = Math.sin(t * 0.4) * 0.06;
   });
   return (
     <group ref={root}><group ref={hop}>
@@ -47,24 +45,16 @@ function Santa({ state }: { state: MutableRefObject<SceneState> }) {
       <mesh position={[0, 1.2, 0.64]}><boxGeometry args={[0.24, 0.22, 0.05]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.25} emissive={GOLD} emissiveIntensity={0.25} /></mesh>
       <mesh position={[0, 1.2, 0.67]}><boxGeometry args={[0.13, 0.12, 0.04]} /><meshStandardMaterial color="#17120f" /></mesh>
       {/* left arm (raised, holds a cookie) */}
-      <group ref={armL} position={[-0.68, 1.75, 0]} rotation={[0, 0, -1.9]}>
+      <group ref={armL} position={[-0.68, 1.75, 0]} rotation={[0, 0, -0.5]}>
         <mesh position={[0, -0.3, 0]}><capsuleGeometry args={[0.15, 0.42, 8, 16]} /><meshStandardMaterial color={RED} roughness={0.8} /></mesh>
         <mesh position={[0, -0.62, 0]}><torusGeometry args={[0.15, 0.05, 10, 20]} /><meshStandardMaterial color={FUR} roughness={1} /></mesh>
         <mesh position={[0, -0.76, 0]}><sphereGeometry args={[0.15, 18, 14]} /><meshStandardMaterial color="#17120f" /></mesh>
-        <group position={[0, -0.98, 0.05]} rotation={[Math.PI / 2.4, 0, 0]}>
-          <mesh><cylinderGeometry args={[0.17, 0.17, 0.05, 24]} /><meshStandardMaterial color="#c98a3d" roughness={0.9} /></mesh>
-          {[[0.06, 0.03], [-0.07, 0.05], [0.0, -0.07], [-0.08, -0.05], [0.09, -0.04]].map(([x, z], i) => <mesh key={i} position={[x, 0.03, z]}><sphereGeometry args={[0.025, 8, 8]} /><meshStandardMaterial color="#3b2418" /></mesh>)}
-        </group>
       </group>
       {/* right arm (waves) */}
-      <group ref={arm} position={[0.68, 1.75, 0]} rotation={[0, 0, 1.9]}>
+      <group ref={arm} position={[0.68, 1.75, 0]} rotation={[0, 0, 2.5]}>
         <mesh position={[0, -0.3, 0]}><capsuleGeometry args={[0.15, 0.42, 8, 16]} /><meshStandardMaterial color={RED} roughness={0.8} /></mesh>
         <mesh position={[0, -0.62, 0]}><torusGeometry args={[0.15, 0.05, 10, 20]} /><meshStandardMaterial color={FUR} roughness={1} /></mesh>
         <mesh position={[0, -0.76, 0]}><sphereGeometry args={[0.15, 18, 14]} /><meshStandardMaterial color="#17120f" /></mesh>
-        <group position={[0, -1.0, 0.04]} rotation={[0, 0, -1.9]}>
-          <mesh><cylinderGeometry args={[0.13, 0.1, 0.34, 20, 1, true]} /><meshPhysicalMaterial color="#dff1ff" transparent opacity={0.35} roughness={0.05} side={THREE.DoubleSide} /></mesh>
-          <mesh position={[0, -0.03, 0]}><cylinderGeometry args={[0.115, 0.095, 0.26, 20]} /><meshStandardMaterial color="#ffffff" emissive="#fff6e0" emissiveIntensity={0.25} roughness={0.5} /></mesh>
-        </group>
       </group>
       {/* head */}
       <group ref={head} position={[0, 2.28, 0.04]}>
@@ -87,13 +77,115 @@ function Santa({ state }: { state: MutableRefObject<SceneState> }) {
         <mesh position={[-0.06, 0.62, 0]} rotation={[0, 0, 0.35]}><coneGeometry args={[0.34, 0.8, 28]} /><meshStandardMaterial color={RED} roughness={0.8} /></mesh>
         <mesh position={[-0.33, 0.95, 0]}><sphereGeometry args={[0.11, 18, 16]} /><meshStandardMaterial color={FUR} roughness={1} /></mesh>
       </group>
-      {/* sack of presents */}
-      <group position={[-0.78, 0.55, -0.45]} rotation={[0, 0.4, 0.08]}>
-        <mesh scale={[1, 1.15, 0.9]}><sphereGeometry args={[0.52, 26, 22]} /><meshStandardMaterial color="#8a5a32" roughness={1} /></mesh>
-        <mesh position={[0, 0.55, 0]}><torusGeometry args={[0.16, 0.04, 8, 20]} /><meshStandardMaterial color={GOLD} /></mesh>
-        <mesh position={[0.08, 0.78, 0]}><boxGeometry args={[0.22, 0.22, 0.22]} /><meshStandardMaterial color={PINE} /></mesh>
-      </group>
     </group></group>
+  );
+}
+
+
+const BROWN = "#8b5a2b", BELLY = "#d9b78a";
+function Reindeer({ phase, lead = false, state }: { phase: number; lead?: boolean; state: MutableRefObject<SceneState> }) {
+  const legs = useRef<(THREE.Group | null)[]>([]);
+  const body = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime * (7 + state.current.hold * 3) + phase;
+    legs.current.forEach((g, i) => { if (g) g.rotation.z = Math.sin(t + (i % 2 ? Math.PI : 0) + (i > 1 ? 1.2 : 0)) * 0.7; });
+    if (body.current) body.current.position.y = Math.sin(t * 0.5) * 0.05;
+  });
+  return (
+    <group ref={body}>
+      <mesh position={[0, 0.62, 0]} rotation={[0, 0, Math.PI / 2]}><capsuleGeometry args={[0.2, 0.62, 8, 16]} /><meshStandardMaterial color={BROWN} roughness={0.9} /></mesh>
+      <mesh position={[0.05, 0.5, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.7, 1, 0.9]}><capsuleGeometry args={[0.17, 0.5, 6, 12]} /><meshStandardMaterial color={BELLY} roughness={1} /></mesh>
+      {/* neck + head */}
+      <mesh position={[0.5, 0.92, 0]} rotation={[0, 0, -0.7]}><capsuleGeometry args={[0.1, 0.34, 6, 10]} /><meshStandardMaterial color={BROWN} roughness={0.9} /></mesh>
+      <group position={[0.72, 1.12, 0]}>
+        <mesh><sphereGeometry args={[0.15, 18, 16]} /><meshStandardMaterial color={BROWN} roughness={0.9} /></mesh>
+        <mesh position={[0.16, -0.05, 0]} scale={[1.3, 0.8, 0.8]}><sphereGeometry args={[0.1, 14, 12]} /><meshStandardMaterial color="#6e4520" roughness={0.9} /></mesh>
+        <mesh position={[0.27, -0.03, 0]}><sphereGeometry args={[0.055, 14, 12]} /><meshStandardMaterial color={lead ? "#ff2a2a" : "#2a1a10"} emissive={lead ? "#ff1a1a" : "#000"} emissiveIntensity={lead ? 1.6 : 0} /></mesh>
+        {[-0.07, 0.07].map((z) => <mesh key={z} position={[0.1, 0.06, z]}><sphereGeometry args={[0.022, 8, 8]} /><meshStandardMaterial color="#10131f" /></mesh>)}
+        {[-0.09, 0.09].map((z) => (
+          <group key={z} position={[-0.04, 0.12, z]} rotation={[z > 0 ? 0.5 : -0.5, 0, 0.35]}>
+            <mesh position={[0, 0.14, 0]}><cylinderGeometry args={[0.013, 0.02, 0.3, 6]} /><meshStandardMaterial color="#e8d9b8" /></mesh>
+            <mesh position={[0.07, 0.24, 0]} rotation={[0, 0, -0.9]}><cylinderGeometry args={[0.01, 0.015, 0.16, 6]} /><meshStandardMaterial color="#e8d9b8" /></mesh>
+            <mesh position={[-0.05, 0.3, 0]} rotation={[0, 0, 0.7]}><cylinderGeometry args={[0.01, 0.015, 0.14, 6]} /><meshStandardMaterial color="#e8d9b8" /></mesh>
+          </group>
+        ))}
+      </group>
+      {/* harness collar with a bell */}
+      <mesh position={[0.4, 0.85, 0]} rotation={[0, 0, -0.7]}><torusGeometry args={[0.11, 0.025, 8, 16]} /><meshStandardMaterial color={RED} /></mesh>
+      <mesh position={[0.43, 0.74, 0]}><sphereGeometry args={[0.04, 10, 10]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.25} /></mesh>
+      <mesh position={[-0.5, 0.7, 0]} rotation={[0, 0, 0.9]}><coneGeometry args={[0.05, 0.2, 8]} /><meshStandardMaterial color={FUR} /></mesh>
+      {/* legs: pivot at the hip */}
+      {([[0.3, 0.1], [0.3, -0.1], [-0.3, 0.1], [-0.3, -0.1]] as const).map(([x, z], i) => (
+        <group key={i} ref={(g) => { legs.current[i] = g; }} position={[x, 0.5, z]}>
+          <mesh position={[0, -0.26, 0]}><cylinderGeometry args={[0.04, 0.03, 0.52, 8]} /><meshStandardMaterial color={BROWN} /></mesh>
+          <mesh position={[0, -0.54, 0]}><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#2a1a10" /></mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/** Santa arrives from the night sky: sleigh, 8 reindeer (Rudolph leads), a sack and presents. */
+function Sleigh({ state }: { state: MutableRefObject<SceneState> }) {
+  const root = useRef<THREE.Group>(null);
+  const tilt = useRef<THREE.Group>(null);
+  const t0 = useRef<number | null>(null);
+  const START = useMemo(() => new THREE.Vector3(17, 12, -11), []);
+  const MID = useMemo(() => new THREE.Vector3(8, 10, -3), []);
+  const END = useMemo(() => new THREE.Vector3(4.5, 2.9, 0.2), []);
+  const tmp = useMemo(() => new THREE.Vector3(), []);
+  const at = (u: number, out: THREE.Vector3) => out.copy(START).multiplyScalar((1 - u) * (1 - u)).addScaledVector(MID, 2 * u * (1 - u)).addScaledVector(END, u * u);
+  useFrame(({ clock }) => {
+    if (t0.current === null) t0.current = clock.elapsedTime;
+    const t = clock.elapsedTime - t0.current, u = Math.min(1, t / 6.5), e = 1 - Math.pow(1 - u, 3);
+    if (!root.current || !tilt.current) return;
+    at(e, root.current.position);
+    const hover = u >= 1 ? 1 : 0;
+    root.current.position.y += hover * (Math.sin(clock.elapsedTime * 1.6) * 0.12 + state.current.hold * 0.1);
+    at(Math.min(1, e + 0.02), tmp);
+    const descend = Math.max(0, root.current.position.y - tmp.y) * 6; // nose down while swooping in
+    tilt.current.rotation.z = -Math.min(0.5, descend) + Math.sin(clock.elapsedTime * 1.2) * 0.02;
+    root.current.rotation.y = Math.PI + (1 - e) * 0.25;
+  });
+  const deer = useMemo(() => Array.from({ length: 8 }, (_, i) => ({ x: 3.1 + Math.floor(i / 2) * 1.2, z: i % 2 ? 0.42 : -0.42, lead: i === 6 })), []);
+  return (
+    <group ref={root} scale={0.56} position={[17, 12, -11]}>
+      <group ref={tilt}>
+        {/* sleigh body */}
+        <mesh position={[0, 0.7, 0]}><boxGeometry args={[2.2, 0.45, 1.1]} /><meshStandardMaterial color={RED} roughness={0.55} /></mesh>
+        <mesh position={[-1.1, 1.05, 0]}><boxGeometry args={[0.18, 1.0, 1.1]} /><meshStandardMaterial color={RED} roughness={0.55} /></mesh>
+        <mesh position={[1.18, 0.9, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.3, 0.07, 10, 20, Math.PI]} /><meshStandardMaterial color={GOLD} metalness={0.8} roughness={0.3} /></mesh>
+        <mesh position={[0, 0.95, 0.56]}><boxGeometry args={[2.2, 0.06, 0.06]} /><meshStandardMaterial color={GOLD} metalness={0.8} roughness={0.3} /></mesh>
+        <mesh position={[0, 0.95, -0.56]}><boxGeometry args={[2.2, 0.06, 0.06]} /><meshStandardMaterial color={GOLD} metalness={0.8} roughness={0.3} /></mesh>
+        {[-0.62, 0.62].map((z) => (
+          <group key={z} position={[0, 0.1, z]}>
+            <mesh position={[-0.1, 0, 0]}><boxGeometry args={[2.7, 0.07, 0.07]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.2} /></mesh>
+            <mesh position={[1.35, 0.2, 0]} rotation={[0, 0, 0]}><torusGeometry args={[0.2, 0.04, 8, 16, Math.PI * 0.9]} /><meshStandardMaterial color={GOLD} metalness={0.9} roughness={0.2} /></mesh>
+            <mesh position={[-0.6, 0.35, 0]}><boxGeometry args={[0.06, 0.6, 0.06]} /><meshStandardMaterial color={GOLD} /></mesh>
+            <mesh position={[0.6, 0.35, 0]}><boxGeometry args={[0.06, 0.6, 0.06]} /><meshStandardMaterial color={GOLD} /></mesh>
+          </group>
+        ))}
+        {/* seat cushion, Santa and the gifts */}
+        <mesh position={[0.15, 1.0, 0]}><boxGeometry args={[0.9, 0.18, 0.9]} /><meshStandardMaterial color="#7a1020" /></mesh>
+        <group position={[0.15, 0.85, 0]} rotation={[0, Math.PI - 0.5, 0]} scale={0.6}><Santa state={state} /></group>
+        <group position={[-0.7, 0.95, 0]}>
+          <mesh scale={[1, 1.2, 1]} position={[0, 0.35, 0]}><sphereGeometry args={[0.55, 24, 20]} /><meshStandardMaterial color="#8a5a32" roughness={1} /></mesh>
+          <mesh position={[0, 0.98, 0]}><torusGeometry args={[0.16, 0.045, 8, 18]} /><meshStandardMaterial color={GOLD} /></mesh>
+          <mesh position={[0.1, 1.15, 0.1]} rotation={[0.2, 0.5, 0.2]}><boxGeometry args={[0.28, 0.28, 0.28]} /><meshStandardMaterial color={PINE} /></mesh>
+          <mesh position={[-0.12, 1.12, -0.15]} rotation={[0, 0.3, 0.3]}><boxGeometry args={[0.24, 0.24, 0.24]} /><meshStandardMaterial color="#2b5fa8" /></mesh>
+        </group>
+        {[[0.7, 0.98, 0.3, RED], [0.65, 0.98, -0.3, "#d89a1d"], [-0.2, 0.98, -0.34, "#2b5fa8"]].map(([x, y, z, c], i) => (
+          <group key={i} position={[x as number, y as number, z as number]} rotation={[0, i, 0]}>
+            <mesh><boxGeometry args={[0.28, 0.24, 0.28]} /><meshStandardMaterial color={c as string} /></mesh>
+            <mesh position={[0, 0, 0]}><boxGeometry args={[0.06, 0.25, 0.29]} /><meshStandardMaterial color={GOLD} /></mesh>
+          </group>
+        ))}
+        {/* reins to the team */}
+        {[-0.42, 0.42].map((z) => <mesh key={z} position={[3.85, 0.9, z]}><boxGeometry args={[5.4, 0.03, 0.03]} /><meshStandardMaterial color={GOLD} metalness={0.7} roughness={0.35} /></mesh>)}
+        {deer.map((d, i) => <group key={i} position={[d.x, 0.35, d.z]}><Reindeer phase={i * 0.8} lead={d.lead} state={state} /></group>)}
+        <Sparkles count={50} scale={[9, 2.6, 2.6]} position={[2, 1, 0]} size={5} speed={0.8} color="#ffe39a" opacity={0.9} />
+      </group>
+    </group>
   );
 }
 
@@ -166,7 +258,7 @@ function Snowfall() {
 
 /** camera path: hero close-up -> circle the village -> high view -> back to the tree */
 const PATH: { t: number; pos: [number, number, number]; look: [number, number, number] }[] = [
-  { t: 0, pos: [0.6, 2.6, 9.4], look: [-1.5, 1.5, 0] },
+  { t: 0, pos: [0.2, 2.6, 10.2], look: [0.2, 2.0, 0] },
   { t: 0.3, pos: [-3.8, 2.2, 5.2], look: [0, 1.5, 0] },
   { t: 0.62, pos: [-1, 6.2, 8.6], look: [0, 0.8, -1.5] },
   { t: 1, pos: [3.6, 3.2, 4.6], look: [-2.2, 1.6, -0.5] },
@@ -209,7 +301,7 @@ function World({ state }: { state: MutableRefObject<SceneState> }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><circleGeometry args={[18, 64]} /><meshStandardMaterial color="#c3d0ee" roughness={1} /></mesh>
       {[[-6, -4, 3], [7, -6, 4], [0, -9, 5]].map(([x, z, r], i) => <mesh key={i} position={[x, -r * 0.6, z]}><sphereGeometry args={[r, 32, 20]} /><meshStandardMaterial color="#b9c8e8" roughness={1} /></mesh>)}
 
-      <Float speed={1.4} rotationIntensity={0.05} floatIntensity={0.25}><Santa state={state} /></Float>
+      <Sleigh state={state} />
       <Tree position={[2.8, 0, -1.2]} scale={1.15} state={state} />
       <Tree position={[-4.4, 0, -3]} scale={0.9} state={state} />
       <Tree position={[5.4, 0, -4]} scale={0.8} state={state} />
