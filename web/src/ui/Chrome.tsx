@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletButton } from "./WalletButton";
+import { useAccount } from "wagmi";
 import { Snow } from "@/scene/Art";
 import { Toaster } from "./kit";
 import { Lights } from "./Lights";
@@ -29,7 +30,7 @@ function Navbar({ home }: { home: boolean }) {
         <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-3">
           {LINKS.map(([t, h]) => <Link key={t} href={h} className="hidden rounded-lg px-2 py-1 opacity-80 transition hover:bg-[#c8102e]/10 hover:opacity-100 sm:block">{t}</Link>)}
           <button aria-label={muted ? "Unmute sound" : "Mute sound"} aria-pressed={muted} onClick={toggle} className="rounded-lg px-2 py-1 hover:bg-[#c8102e]/10">{muted ? "🔇" : "🔔"}</button>
-          <ConnectButton chainStatus="none" showBalance={false} accountStatus="avatar" label="Connect" />
+          <WalletButton />
         </nav>
       </div>
     </header>
@@ -37,7 +38,8 @@ function Navbar({ home }: { home: boolean }) {
 }
 
 export function Chrome({ children }: { children: React.ReactNode }) {
-  const path = usePathname(); const home = path === "/" || path === "/pitch";
+  const path = usePathname();
+  const { address } = useAccount(); const home = path === "/" || path === "/pitch";
   useEffect(() => {
     applyMute();
     const go = () => { startMusic(); window.removeEventListener("pointerdown", go); };
@@ -50,7 +52,13 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       {false && <Snow />}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-30"><Lights /></div>
       <Navbar home={home} />
-      <div id="main" className={`relative z-10 ${home ? "text-white" : "mx-auto w-full max-w-6xl px-4 pb-16 pt-4"}`}>{children}</div>
+      <div id="main" className={`relative z-10 ${home ? "text-white" : "mx-auto w-full max-w-6xl px-4 pb-16 pt-4"}`}>{!home && !address && path !== "/practice" && path !== "/almanac" && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#c8102e]/40 bg-white px-4 py-3 text-[#3a0a12] shadow-[0_6px_0_rgba(200,16,46,.15)]">
+            <span className="text-sm font-bold">👛 Connect your wallet (Sepolia) to create or join a village.</span>
+            <WalletButton label="Connect wallet" />
+          </div>
+        )}
+        {children}</div>
       <Toaster />
     </>
   );

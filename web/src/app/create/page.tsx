@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { parseEther, decodeEventLog, type Address } from "viem";
 import { useAccount } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletButton } from "@/ui/WalletButton";
 import { ABI, MODES, MODE_HELP, getDeployment } from "@/chain";
 import { useTx } from "@/fhe/hooks";
 import { Village } from "@/scene/Village";
@@ -67,7 +67,7 @@ export default function Create() {
             Lanterns per villager: {[4, 8, 16, 32].filter((n) => n >= min && n <= max).map((n) => `${n} players → ${attempts(f.mode, n, num(f.custom, 0))}`).join(" · ") || "—"}
           </div>
           <div className="mt-4">
-            {!address ? <ConnectButton /> : <Button busy={busy === "create"} disabled={bad || !dep} onClick={create}>🏘️ Pin the notice &amp; build the village</Button>}
+            {!address ? <WalletButton label="Connect wallet" /> : <Button busy={busy === "create"} disabled={bad || !dep} onClick={create}>🏘️ Pin the notice &amp; build the village</Button>}
             {!dep && <p className="mt-2 text-sm font-bold text-berry">Contracts are not deployed on Sepolia yet.</p>}
           </div>
         </Card>

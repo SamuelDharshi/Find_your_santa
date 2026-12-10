@@ -1,7 +1,7 @@
 "use client";
 import { formatEther } from "viem";
 import { useAccount } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletButton } from "@/ui/WalletButton";
 import { ABI, MODES, same, short } from "@/chain";
 import { useTx, type RoomView } from "@/fhe/hooks";
 import { Village } from "@/scene/Village";
@@ -35,7 +35,7 @@ export function Gather({ room, seat, refresh }: PhaseProps) {
             <li>Hunt: {MODES[c.mode]}{c.customAttempts ? ` · ${c.customAttempts} lanterns` : ""}{c.goldenClue ? " · Golden Clue" : ""}</li>
             <li>Stake: {c.stake > 0n ? `${formatEther(c.stake)} ETH` : "free"}</li>
           </ul>
-          {!address ? <ConnectButton /> : seat >= 0 ? (
+          {!address ? <WalletButton label="Connect wallet" /> : seat >= 0 ? (
             <div className="flex items-center gap-2 text-sm font-bold text-pine"><Villager address={address} size={36} /> You live in house {seat}</div>
           ) : (
             <Button busy={busy === "join"} disabled={closed || full}
