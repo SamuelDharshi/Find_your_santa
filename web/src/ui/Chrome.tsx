@@ -19,16 +19,16 @@ function Navbar({ home }: { home: boolean }) {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`sticky top-0 z-40 px-3 pt-3 ${home || floating ? "text-white" : "text-[#3a0a12]"}`}>
-      <div className={`mx-auto flex items-center justify-between gap-3 transition-all duration-300 ${floating ? "max-w-5xl rounded-2xl border border-white/10 bg-[#c8102e]/90 px-4 py-2 shadow-xl shadow-[#c8102e]/30 backdrop-blur-xl" : "max-w-6xl px-1 py-2"}`}>
+    <header className={`sticky top-0 z-40 px-3 pt-3 ${home && !floating ? "text-white" : "text-[#3a0a12]"}`}>
+      <div className={`mx-auto flex items-center justify-between gap-3 transition-all duration-300 ${floating ? "max-w-5xl rounded-2xl border border-[#c8102e]/30 bg-white/95 px-4 py-2 shadow-xl shadow-black/25 backdrop-blur-xl" : "max-w-6xl px-1 py-2"}`}>
         <Link href="/" className="flex items-center gap-2" aria-label="Find Your Santa home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-mark.svg" alt="" width={32} height={32} />
           <span className="font-hero text-2xl leading-none">Find Your Santa</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-3">
-          {LINKS.map(([t, h]) => <Link key={t} href={h} className="hidden rounded-lg px-2 py-1 opacity-80 transition hover:bg-white/10 hover:opacity-100 sm:block">{t}</Link>)}
-          <button aria-label={muted ? "Unmute sound" : "Mute sound"} aria-pressed={muted} onClick={toggle} className="rounded-lg px-2 py-1 hover:bg-white/10">{muted ? "🔇" : "🔔"}</button>
+          {LINKS.map(([t, h]) => <Link key={t} href={h} className="hidden rounded-lg px-2 py-1 opacity-80 transition hover:bg-[#c8102e]/10 hover:opacity-100 sm:block">{t}</Link>)}
+          <button aria-label={muted ? "Unmute sound" : "Mute sound"} aria-pressed={muted} onClick={toggle} className="rounded-lg px-2 py-1 hover:bg-[#c8102e]/10">{muted ? "🔇" : "🔔"}</button>
           <ConnectButton chainStatus="none" showBalance={false} accountStatus="avatar" label="Connect" />
         </nav>
       </div>
