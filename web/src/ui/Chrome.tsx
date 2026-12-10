@@ -8,7 +8,7 @@ import { Toaster } from "./kit";
 import { Lights } from "./Lights";
 import { applyMute, startMusic, useSound } from "./sound";
 
-const LINKS = [["Play", "/villages"], ["Create", "/create"], ["Practice", "/practice"], ["Almanac", "/almanac"]] as const;
+const LINKS = [["Play", "/villages"], ["Pitch deck", "/pitch"], ["Practice", "/practice"], ["Almanac", "/almanac"]] as const;
 
 function Navbar() {
   const { muted, toggle } = useSound();
@@ -20,7 +20,7 @@ function Navbar() {
   }, []);
   return (
     <header className="sticky top-0 z-40 px-3 pt-3">
-      <div className={`mx-auto flex items-center justify-between gap-3 transition-all duration-300 ${floating ? "max-w-5xl rounded-2xl border border-white/10 bg-[#141b3c]/70 px-4 py-2 shadow-xl shadow-black/30 backdrop-blur-xl" : "max-w-6xl px-1 py-2"}`}>
+      <div className={`mx-auto flex items-center justify-between gap-3 transition-all duration-300 ${floating ? "max-w-5xl rounded-2xl border border-white/10 bg-[#5a0b17]/70 px-4 py-2 shadow-xl shadow-black/30 backdrop-blur-xl" : "max-w-6xl px-1 py-2"}`}>
         <Link href="/" className="flex items-center gap-2" aria-label="Find Your Santa home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-mark.svg" alt="" width={32} height={32} />
@@ -37,7 +37,7 @@ function Navbar() {
 }
 
 export function Chrome({ children }: { children: React.ReactNode }) {
-  const home = usePathname() === "/";
+  const path = usePathname(); const home = path === "/" || path === "/pitch";
   useEffect(() => {
     applyMute();
     const go = () => { startMusic(); window.removeEventListener("pointerdown", go); };
