@@ -8,7 +8,7 @@ import { Toaster } from "./kit";
 import { Lights } from "./Lights";
 import { applyMute, startMusic, useSound } from "./sound";
 
-const LINKS = [["Play", "/villages"], ["Pitch deck", "/pitch"], ["Practice", "/practice"], ["Almanac", "/almanac"]] as const;
+const LINKS = [["Play", "/villages"], ["Pitch", "/pitch"], ["Practice", "/practice"], ["Almanac", "/almanac"]] as const;
 
 function Navbar({ home }: { home: boolean }) {
   const { muted, toggle } = useSound();
