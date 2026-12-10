@@ -14,7 +14,7 @@ web/test-results
 web/e2e/flow.log
 sepolia-run.log
 
-# lockfiles and generated ABIs exceed the 900-line commit rule; regenerate with npm install / npm run sync-abi
+# lockfiles and generated ABIs exceed the 900-line commit rule; regenerate with npm install / npx hardhat compile
 package-lock.json
 indexer/abis
 indexer/.ponder
