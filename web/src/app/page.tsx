@@ -75,9 +75,9 @@ export default function Landing() {
           {CHAPTERS.map((c, i) => (
             <Tilt key={c.title}><motion.div initial={{ opacity: 0, x: -56 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-90px" }}
               transition={{ duration: 0.65, delay: i * 0.05 }}
-              className="flex h-full gap-4 rounded-2xl border border-[#c8102e] bg-[#c8102e] text-white shadow-[0_14px_0_rgba(143,11,34,.3)] p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#c8102e]"><c.icon size={22} /></span>
-              <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lantern">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-70">{c.text}</p></div>
+              className="flex h-full gap-4 rounded-2xl border-2 border-[#c8102e]/40 bg-white text-[#3a0a12] shadow-[0_14px_0_rgba(0,0,0,.28)] p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8102e] text-white"><c.icon size={22} /></span>
+              <div><div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#c8102e]">{c.tag}</div><h3 className="text-xl">{c.title}</h3><p className="mt-1 text-sm opacity-75">{c.text}</p></div>
             </motion.div></Tilt>
           ))}
         </div>
@@ -91,8 +91,8 @@ export default function Landing() {
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           {PITCH_STEPS.map((st, i) => (
             <Tilt key={st.t}><motion.div initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="h-full rounded-2xl border border-[#c8102e] bg-[#c8102e] text-white shadow-[0_14px_0_rgba(143,11,34,.3)] p-5">
-              <div className="num text-3xl text-lantern">{i + 1}</div>
+              className="h-full rounded-2xl border-2 border-[#c8102e]/40 bg-white text-[#3a0a12] shadow-[0_14px_0_rgba(0,0,0,.28)] p-5">
+              <div className="num text-3xl text-[#c8102e]">{i + 1}</div>
               <h3 className="mt-1 text-xl">{st.t}</h3>
               <p className="mt-1 text-sm opacity-70">{st.d}</p>
             </motion.div></Tilt>
@@ -100,7 +100,7 @@ export default function Landing() {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {PITCH_SECRETS.map((x) => (
-            <div key={x.t} className="rounded-2xl border border-white/40 bg-white/15 p-5">
+            <div key={x.t} className="rounded-2xl border border-2 border-[#c8102e]/40 bg-white text-[#3a0a12] p-5">
               <h3 className="text-lg">{x.t}</h3><p className="mt-1 text-sm opacity-75">{x.d}</p>
             </div>
           ))}
@@ -131,7 +131,7 @@ export default function Landing() {
           <h2 className="font-hero text-4xl">Live on Sepolia</h2>
           <div className="mt-5 grid gap-3 md:max-w-[60%]">
             {([["Factory", dep.factory, dep.txs?.factory], ["Almanac", dep.almanac, dep.txs?.almanac], ["Snowcoin", dep.token, dep.txs?.token]] as const).map(([n, a, t]) => (
-              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#c8102e] bg-[#c8102e] text-white px-4 py-3 text-sm">
+              <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-2 border-[#c8102e]/40 bg-white text-[#3a0a12] px-4 py-3 text-sm">
                 <span className="font-display text-base">{n}</span>
                 <span className="num flex items-center gap-3 text-xs">
                   <a className="inline-flex items-center gap-1 underline-offset-4 hover:underline" href={addrUrl(a)} target="_blank" rel="noreferrer">{short(a)} <ExternalLink size={12} /></a>
