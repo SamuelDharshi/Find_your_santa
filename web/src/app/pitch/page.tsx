@@ -11,7 +11,7 @@ import { GiftBox, Wreath } from "@/ui/Decor";
 type Slide = { eyebrow: string; title: React.ReactNode; body?: React.ReactNode; cards?: { t: string; d: string }[]; cols?: number };
 
 const SLIDES: Slide[] = [
-  { eyebrow: "A secret Santa on Zama FHEVM", title: <>Find your <span className="text-[#c8102e] underline decoration-[#ffc857] decoration-4 underline-offset-8">Santa.</span></>, body: "Hang the stockings. Hide a gift. Only one door can open the parcel." },
+  { eyebrow: "A secret Santa on Zama FHEVM", title: <>Find your <span className="text-white underline decoration-[#ffc857] decoration-4 underline-offset-8">Santa.</span></>, body: "Hang the stockings. Hide a gift. Only one door can open the parcel." },
   { eyebrow: "The problem", title: "Secret Santa needs someone you must trust.", cards: [
     { t: "A host who sees it all", d: "Someone draws the names, so someone knows every pair." },
     { t: "A spreadsheet that leaks", d: "One forwarded email and the surprise is gone." },
@@ -46,13 +46,11 @@ export default function Pitch() {
   }, [go]);
   const s = SLIDES[i], last = i === SLIDES.length - 1;
   return (
-    <div className="relative min-h-[85vh] text-[#3a0a12]">
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white">
+    <div className="relative min-h-[85vh] text-white">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#1a0a0e]">
         <BackgroundVideo src="/video/santa-gift-night.mp4" loopEnd={17} />
-        <div className="absolute inset-0 bg-[#e0243a] opacity-30 mix-blend-color" />
-        <div className="absolute inset-0 bg-white/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/25 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
       <Bauble color="#c8102e" size={64} className="right-[4%] top-[14%] z-10 hidden md:block" />
       <Bauble color="#ffc857" size={46} delay={1.5} className="right-[30%] top-[10%] z-10 hidden md:block" />
@@ -60,7 +58,7 @@ export default function Pitch() {
       <main className="relative z-10 mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-2 py-24" onClick={() => go(1)}>
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, y: 40, rotateX: -8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.5 }} style={{ perspective: 1000 }}>
-            <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.25em] text-[#c8102e]">{s.eyebrow}</p>
+            <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.25em] text-[#ffc857]">{s.eyebrow}</p>
             <h1 className={`font-hero leading-[1] ${i === 0 ? "text-7xl sm:text-9xl" : "text-5xl sm:text-7xl"}`}>{s.title}</h1>
             {s.body === "__live__" ? (
               <div className="mt-8 grid max-w-3xl gap-3">
@@ -71,7 +69,7 @@ export default function Pitch() {
                   </motion.a>
                 ))}
               </div>
-            ) : s.body ? <p className="mt-6 max-w-3xl text-xl text-[#3a0a12] sm:text-2xl">{s.body}</p> : null}
+            ) : s.body ? <p className="mt-6 max-w-3xl text-xl text-white/90 sm:text-2xl">{s.body}</p> : null}
             {s.cards && s.cards.length > 0 && (
               <div className={`mt-10 grid gap-4 ${s.cols === 5 ? "md:grid-cols-5" : s.cards.length === 2 ? "md:grid-cols-2 md:max-w-3xl" : "md:grid-cols-3"}`}>
                 {s.cards.map((c, k) => (
@@ -94,7 +92,7 @@ export default function Pitch() {
 
       <div className="fixed inset-x-0 bottom-5 z-20 flex items-center justify-center gap-4" onClick={(e) => e.stopPropagation()}>
         <button aria-label="Previous slide" className="btn btn-ghost !px-3 !py-2" onClick={() => go(-1)} disabled={i === 0}><ArrowLeft size={18} /></button>
-        <div className="flex gap-2" role="tablist" aria-label="Slides">{SLIDES.map((_, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-2.5 rounded-full transition-all ${k === i ? "w-8 bg-[#c8102e]" : "w-2.5 bg-[#c8102e]/35"}`} />)}</div>
+        <div className="flex gap-2" role="tablist" aria-label="Slides">{SLIDES.map((_, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-2.5 rounded-full transition-all ${k === i ? "w-8 bg-[#ffc857]" : "w-2.5 bg-white/60"}`} />)}</div>
         <button aria-label="Next slide" className="btn btn-ghost !px-3 !py-2" onClick={() => go(1)} disabled={last}><ArrowRight size={18} /></button>
       </div>
     </div>
