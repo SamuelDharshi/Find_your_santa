@@ -1,4 +1,5 @@
 "use client";
+import { BackgroundVideo } from "@/ui/BackgroundVideo";
 import { Bauble, GiftCube, Parallax, Tilt } from "@/ui/Tilt3D";
 import { Holly, Wreath, Stocking, CandyCane, GiftBox, ChristmasCountdown } from "@/ui/Decor";
 import Link from "next/link";
@@ -62,7 +63,7 @@ export default function Landing() {
   return (
     <div className="relative">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0b1230]">
-        <video className="h-full w-full object-cover" src="/video/santa-gift-night.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden />
+        <BackgroundVideo src="/video/santa-gift-night.mp4" loopEnd={17} />
         <div className="absolute inset-0 bg-gradient-to-r from-[#070b22]/85 via-[#070b22]/35 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070b22]/80 to-transparent" />
       </div>

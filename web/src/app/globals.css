@@ -114,3 +114,8 @@ h1, h2, h3, .font-display { font-family: var(--font-fredoka), system-ui, sans-se
 
 /* RetroUI-style toasts */
 .retro-toast { border: 2px solid var(--ru-foreground); border-radius: 0.5rem; box-shadow: 4px 4px 0 0 var(--ru-foreground); background: #f6f1e7; color: var(--midnight); }
+
+/* the landing background video must never show native controls or a progress bar */
+.bg-video { pointer-events: none; }
+.bg-video::-webkit-media-controls, .bg-video::-webkit-media-controls-enclosure, .bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-timeline, .bg-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
