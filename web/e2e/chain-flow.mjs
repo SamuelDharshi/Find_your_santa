@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import { createPublicClient, createWalletClient, http, parseEther, formatEther } from "viem";
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 import { sepolia } from "viem/chains";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
 
 const env = Object.fromEntries(readFileSync("../.env", "utf8").split(/\r?\n/).filter((l) => l.includes("=") && !l.startsWith("#")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim()]));
 const RPC = env.SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com";
@@ -18,10 +18,16 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ---- funding: deployer -> throwaway wallets
 const deployer = createWalletClient({ account: privateKeyToAccount("0x" + env.PRIVATE_KEY.replace(/^0x/, "")), chain: sepolia, transport: http(RPC) });
-const mine = privateKeyToAccount(generatePrivateKey());
-const helpers = [0, 1, 2].map(() => privateKeyToAccount(generatePrivateKey()));
+// throwaway keys are kept in .e2e-wallets.json (git-ignored) so leftover test ETH is reused, never stranded
+const WF = ".e2e-wallets.json";
+const keys = existsSync(WF) ? JSON.parse(readFileSync(WF, "utf8")) : { mine: generatePrivateKey(), helpers: [0, 1, 2].map(() => generatePrivateKey()) };
+writeFileSync(WF, JSON.stringify(keys));
+const mine = privateKeyToAccount(keys.mine);
+const helpers = keys.helpers.map((k) => privateKeyToAccount(k));
 for (const [a, v] of [[mine, "0.03"], ...helpers.map((h) => [h, "0.005"])]) {
-  const h = await deployer.sendTransaction({ to: a.address, value: parseEther(v) });
+  const have = await pub.getBalance({ address: a.address });
+  if (have >= parseEther(v) * 7n / 10n) continue; // already funded enough
+  const h = await deployer.sendTransaction({ to: a.address, value: parseEther(v) - have });
   await pub.waitForTransactionReceipt({ hash: h });
 }
 log("funded browser wallet", mine.address, "balance", formatEther(await pub.getBalance({ address: mine.address })));
@@ -90,7 +96,7 @@ await step("create village (real tx)", async () => {
   const fields = page.locator("input.field");
   await fields.nth(0).fill("4"); await fields.nth(1).fill("4");      // min / max
   await fields.nth(2).fill("3"); await fields.nth(3).fill("10");     // gather / shuffle
-  await fields.nth(4).fill("3"); await fields.nth(5).fill("12");     // post night / hunt
+  await fields.nth(4).fill("8"); await fields.nth(5).fill("12");     // post night / hunt
   await fields.nth(6).fill("30");                                    // reveal
   await fields.nth(8).fill("2");                                     // custom lanterns
   await page.getByRole("button", { name: /Pin the notice/ }).click();
@@ -151,6 +157,30 @@ await step("faucet + wrap parcel (relayer encrypt) + send (real txs)", async () 
   await page.getByRole("button", { name: /Tie the ribbon/i }).last().click();
   await page.getByText(/You sent your parcel/).waitFor({ timeout: 8 * 60 * 1000 });
   await shot("parcel-sent");
+});
+
+await step("deliver parcel and open the hunt (real txs)", async () => {
+  const cart = page.getByRole("button", { name: /Push the cart/ });
+  if (await cart.isEnabled().catch(() => false)) { await cart.click(); await sleep(15000); }
+  const open = page.getByRole("button", { name: /Open parcels/ });
+  await page.waitForFunction(() => { const b = [...document.querySelectorAll("button")].find((x) => /Open parcels/.test(x.textContent || "")); return b && !b.disabled; }, null, { timeout: 15 * 60 * 1000 });
+  await open.click();
+  await page.getByRole("heading", { name: /Lantern Hunt/ }).waitFor({ timeout: 6 * 60 * 1000 });
+  await shot("hunt");
+});
+
+await step("hunt: unseal parcel, knock on a house, unseal footprints", async () => {
+  const seal = page.getByRole("button", { name: /Parcel from your Santa.*unseal/i });
+  await seal.focus();
+  await page.keyboard.press("Enter");
+  await page.getByText(/coins/i).first().waitFor({ timeout: 4 * 60 * 1000 });
+  await page.getByRole("button", { name: /^House \d+, ?$|^House \d+$/ }).first().click().catch(() => {});
+  await page.locator("[aria-label^='House 2']").first().click();
+  await page.getByRole("button", { name: /Knock on house/ }).click();
+  await page.getByRole("button", { name: /Unseal the footprints/ }).waitFor({ timeout: 6 * 60 * 1000 });
+  await page.getByRole("button", { name: /Unseal the footprints/ }).click();
+  await page.getByText(/🔒 sealed/).first().waitFor({ state: "detached", timeout: 4 * 60 * 1000 }).catch(() => {});
+  await shot("hunt-knocked");
 });
 
 log("RESULT: wallet connect, create, join, close, shuffle, unseal and encrypted parcel all worked in the browser.");
