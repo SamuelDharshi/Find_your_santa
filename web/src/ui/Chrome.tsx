@@ -19,7 +19,7 @@ function Navbar({ home }: { home: boolean }) {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`sticky top-0 z-40 px-3 pt-3 ${home || floating ? "text-white" : "text-[#3a0a12]"}`}>
+    <header className={`sticky top-0 z-40 px-3 pt-3 ${floating ? "text-white" : "text-[#3a0a12]"}`}>
       <div className={`mx-auto flex items-center justify-between gap-3 transition-all duration-300 ${floating ? "max-w-5xl rounded-2xl border border-white/10 bg-[#c8102e]/90 px-4 py-2 shadow-xl shadow-[#c8102e]/30 backdrop-blur-xl" : "max-w-6xl px-1 py-2"}`}>
         <Link href="/" className="flex items-center gap-2" aria-label="Find Your Santa home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -47,10 +47,10 @@ export function Chrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-lantern focus:px-3 focus:py-1 focus:text-midnight">Skip to content</a>
-      {home && <Snow />}
+      {false && <Snow />}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-30"><Lights /></div>
       <Navbar home={home} />
-      <div id="main" className={`relative z-10 ${home ? "text-white" : "mx-auto w-full max-w-6xl px-4 pb-16 pt-4"}`}>{children}</div>
+      <div id="main" className={`relative z-10 ${home ? "text-[#3a0a12]" : "mx-auto w-full max-w-6xl px-4 pb-16 pt-4"}`}>{children}</div>
       <Toaster />
     </>
   );
