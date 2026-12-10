@@ -1,4 +1,5 @@
 "use client";
+import { Holly, Wreath, Stocking, CandyCane, GiftBox, ChristmasCountdown } from "@/ui/Decor";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
@@ -35,7 +36,7 @@ export default function Landing() {
       const h = state.current.hold;
       const next = awakeRef.current ? 1 : holding.current ? Math.min(1, h + dt / 1.4) : Math.max(0, h - dt * 0.6);
       if (next !== h) { state.current.hold = next; setPct(Math.round(next * 100)); }
-      if (next >= 1 && !awakeRef.current) { awakeRef.current = true; setAwake(true); play("hoho"); setTimeout(() => play("bell"), 700); }
+      if (next >= 1 && !awakeRef.current) { awakeRef.current = true; setAwake(true); play("hoho"); setTimeout(() => play("jingle"), 700); }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -49,18 +50,20 @@ export default function Landing() {
   return (
     <div className="relative">
       <div className="pointer-events-none fixed inset-0 z-0"><SantaScene state={state} /></div>
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_80%_60%,rgba(255,170,60,0.18),transparent_55%),radial-gradient(ellipse_at_10%_0%,rgba(200,16,46,0.22),transparent_50%)]" />
+      <div aria-hidden className="pointer-events-none absolute left-3 top-16 z-10 hidden gap-3 md:flex"><Stocking /><Stocking color="#1f8a4c" size={52} /><Stocking size={58} /></div>
 
       {/* hero */}
       <section className="relative z-10 mx-auto flex min-h-[94vh] max-w-6xl items-end px-5 pb-14 md:items-center md:pb-0">
         <div className="max-w-xl">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-lantern backdrop-blur">
-            <Snowflake size={14} /> A secret Santa on Zama FHEVM
+            <Snowflake size={14} /> Merry Christmas · <ChristmasCountdown />
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="font-hero text-6xl leading-[0.95] sm:text-8xl">
             Find your <span className="text-[#ff4157]">Santa.</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-4 text-lg opacity-80">
-            Only one door can open the parcel.
+            Hang the stockings. Hide a gift. Only one door can open the parcel.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap items-center gap-4">
@@ -82,6 +85,7 @@ export default function Landing() {
       </section>
 
       {/* story */}
+      <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-5 pt-16"><Holly /><h2 className="font-hero text-4xl sm:text-5xl">How the night works</h2><CandyCane size={30} className="hidden sm:block" /></div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24">
         <div className="grid gap-6 md:max-w-[46%]">
           {CHAPTERS.map((c, i) => (
@@ -132,6 +136,7 @@ export default function Landing() {
 
       {/* cta */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 py-24 text-center">
+        <div className="mb-2 flex items-end justify-center gap-4"><GiftBox /><Wreath /><GiftBox color="#1f8a4c" /></div>
         <h2 className="font-hero text-5xl sm:text-6xl">Are you naughty or nice?</h2>
         <p className="mt-2 opacity-70">Only your Santa knows.</p>
         <div className="mt-6 flex justify-center gap-3"><Link href="/create" className="btn btn-gold">Create a village</Link><Link href="/villages" className="btn btn-ghost">Join one</Link></div>

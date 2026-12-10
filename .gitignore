@@ -21,3 +21,4 @@ indexer/.ponder
 *.log
 web/e2e/shots
 .DS_Store
+web/e2e/demo/
