@@ -64,8 +64,8 @@ export default function Pitch() {
               <div className="mt-8 grid max-w-3xl gap-3">
                 {dep && ([["Factory", dep.factory], ["Almanac", dep.almanac], ["Snowcoin", dep.token]] as const).map(([n, a], k) => (
                   <motion.a key={n} href={addrUrl(a)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + k * 0.12 }}
-                    className="flex items-center justify-between rounded-2xl border border-[#c8102e] bg-[#c8102e] px-5 py-4 text-white">
-                    <span className="font-display text-xl">{n}</span><span className="num flex items-center gap-2 text-sm text-[#ffc857]">{short(a)} <ExternalLink size={14} /></span>
+                    className="flex items-center justify-between rounded-2xl border border-[#c8102e]/40 bg-white px-5 py-4 text-[#3a0a12]">
+                    <span className="font-display text-xl">{n}</span><span className="num flex items-center gap-2 text-sm text-[#c8102e]">{short(a)} <ExternalLink size={14} /></span>
                   </motion.a>
                 ))}
               </div>
@@ -74,8 +74,8 @@ export default function Pitch() {
               <div className={`mt-10 grid gap-4 ${s.cols === 5 ? "md:grid-cols-5" : s.cards.length === 2 ? "md:grid-cols-2 md:max-w-3xl" : "md:grid-cols-3"}`}>
                 {s.cards.map((c, k) => (
                   <motion.div key={c.t} initial={{ opacity: 0, y: 30, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.25 + k * 0.1, type: "spring", stiffness: 140, damping: 14 }}
-                    className="rounded-2xl border-2 border-[#c8102e] bg-[#c8102e] p-5 text-white shadow-[0_12px_0_rgba(143,11,34,.3)]">
-                    <h3 className="text-xl sm:text-2xl">{c.t}</h3><p className="mt-2 text-base text-white/90">{c.d}</p>
+                    className="rounded-2xl border-2 border-[#c8102e]/40 bg-white p-5 text-[#3a0a12] shadow-[0_12px_0_rgba(0,0,0,.28)]">
+                    <h3 className="text-xl text-[#c8102e] sm:text-2xl">{c.t}</h3><p className="mt-2 text-base text-[#3a0a12]/80">{c.d}</p>
                   </motion.div>
                 ))}
               </div>
