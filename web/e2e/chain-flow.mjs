@@ -13,6 +13,7 @@ const abis = JSON.parse(readFileSync("src/chain/abis.json", "utf8"));
 const pub = createPublicClient({ chain: sepolia, transport: http(RPC) });
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 mkdirSync("e2e/shots", { recursive: true });
+const TXS = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
@@ -35,7 +36,8 @@ log("funded browser wallet", mine.address, "balance", formatEther(await pub.getB
 // ---- browser with an injected EIP-1193 wallet backed by `mine`
 const wallet = createWalletClient({ account: mine, chain: sepolia, transport: http(RPC) });
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const REC = process.env.RECORD === "1";
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, ...(REC ? { recordVideo: { dir: "e2e/demo-chain", size: { width: 1280, height: 720 } } } : {}) });
 const page = await ctx.newPage();
 const problems = [];
 page.on("pageerror", (e) => problems.push("pageerror: " + e.message));
@@ -57,7 +59,7 @@ await ctx.exposeBinding("__walletRequest", async (_src, { method, params }) => {
     }
     case "eth_sendTransaction": {
       const tx = params[0];
-      try { return await wallet.sendTransaction({ to: tx.to, data: tx.data, value: tx.value ? BigInt(tx.value) : undefined, gas: tx.gas ? BigInt(tx.gas) : undefined }); } catch (e) { console.log("SEND ERROR:", (e.shortMessage || e.message).slice(0, 300), "|", String(e.details || "").slice(0, 200)); throw e; }
+      try { const hash = await wallet.sendTransaction({ to: tx.to, data: tx.data, value: tx.value ? BigInt(tx.value) : undefined, gas: tx.gas ? BigInt(tx.gas) : undefined }); TXS.push({ hash, to: tx.to, sel: (tx.data || "").slice(0, 10), t: new Date().toISOString() }); writeFileSync("e2e/txs.json", JSON.stringify(TXS, null, 1)); return hash; } catch (e) { console.log("SEND ERROR:", (e.shortMessage || e.message).slice(0, 300), "|", String(e.details || "").slice(0, 200)); throw e; }
     }
     default: return pub.request({ method, params });
   }
@@ -81,10 +83,11 @@ const shot = (n) => page.screenshot({ path: `e2e/shots/flow-${n}.png`, timeout: 
 const step = async (name, fn) => { log("▶", name); try { await fn(); log("✓", name); } catch (e) { await shot("FAIL-" + name.replace(/\W+/g, "-")); log("✗", name, e.message.split("\n")[0]); console.log(problems.slice(-8)); await browser.close(); process.exit(1); } };
 
 await step("connect wallet", async () => {
+  if (REC) { await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 120000 }); await sleep(7000); await page.mouse.wheel(0, 900); await sleep(3000); }
   await page.goto(BASE + "/create", { waitUntil: "domcontentloaded", timeout: 120000 });
   const create = page.getByRole("button", { name: /Pin the notice/ });
   const connect = page.getByRole("button", { name: /^connect$/i }).first();
-  await Promise.race([create.waitFor({ timeout: 60000 }), connect.waitFor({ timeout: 60000 })]);
+  await page.waitForFunction(() => [...document.querySelectorAll("button")].some((b) => /^Connect$|Pin the notice/.test((b.textContent || "").trim()) || /Pin the notice/.test(b.textContent || "")), null, { timeout: 240000, polling: 500 });
   if (await connect.isVisible().catch(() => false)) {
     await connect.click();
     await page.locator("[role=dialog] button", { hasText: /Browser Wallet|Injected/ }).first().click();
@@ -95,9 +98,9 @@ await step("connect wallet", async () => {
 await step("create village (real tx)", async () => {
   const fields = page.locator("input.field");
   await fields.nth(0).fill("4"); await fields.nth(1).fill("4");      // min / max
-  await fields.nth(2).fill("3"); await fields.nth(3).fill("10");     // gather / shuffle
-  await fields.nth(4).fill("8"); await fields.nth(5).fill("12");     // post night / hunt
-  await fields.nth(6).fill("30");                                    // reveal
+  await fields.nth(2).fill("3"); await fields.nth(3).fill("5");      // gather / shuffle
+  await fields.nth(4).fill("4"); await fields.nth(5).fill("8");     // post night / hunt
+  await fields.nth(6).fill("20");                                    // reveal
   await fields.nth(8).fill("2");                                     // custom lanterns
   await page.getByRole("button", { name: /Pin the notice/ }).click();
   await page.waitForURL(/\/room\/0x/, { timeout: 120000 });
@@ -154,6 +157,9 @@ await step("unseal my recipient (permit signature + relayer decrypt)", async () 
 await step("faucet + wrap parcel (relayer encrypt) + send (real txs)", async () => {
   await page.getByRole("button", { name: /Faucet/ }).click();
   await sleep(8000);
+  for (let i = 0; i < 3; i++) { await page.getByRole("button", { name: "Add one coin" }).click(); await sleep(400); }
+  const cards = page.locator("div.grid button[aria-pressed]");
+  for (let i = 0; i < 3; i++) { await cards.nth(i).click(); await sleep(400); }
   await page.getByRole("button", { name: /Tie the ribbon/i }).last().click();
   await page.getByText(/You sent your parcel/).waitFor({ timeout: 8 * 60 * 1000 });
   await shot("parcel-sent");
