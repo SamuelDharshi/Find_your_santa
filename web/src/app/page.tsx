@@ -110,21 +110,6 @@ export default function Landing() {
 
       <Lights className="relative z-10 mx-auto max-w-6xl px-5 opacity-80" />
 
-      {/* built with */}
-      <section className="relative z-10 mx-auto max-w-6xl px-5 py-16">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] opacity-50">Built with</p>
-        <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
-          <a href="https://www.zama.org" target="_blank" rel="noreferrer" aria-label="Zama">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/zama-wordmark-white.svg" alt="Zama" height={26} className="h-7 w-auto" />
-          </a>
-          <a href="https://ethereum.org" target="_blank" rel="noreferrer" aria-label="Ethereum" className="flex items-center gap-2 font-display text-lg">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponsors/ethereum.svg" alt="" width={22} height={22}  /> Sepolia
-          </a>
-        </div>
-      </section>
-
       {/* live on-chain */}
       {dep && (
         <section className="relative z-10 mx-auto max-w-6xl px-5 py-12">
@@ -152,7 +137,7 @@ export default function Landing() {
       </section>
 
       <footer className="relative z-10 overflow-hidden pt-10">
-        <div className="mx-auto flex max-w-6xl justify-between px-5 pb-4 text-xs opacity-50"><span>© Find Your Santa</span><span>Zama FHEVM · Sepolia</span></div>
+        <div className="mx-auto flex max-w-6xl justify-between px-5 pb-4 text-xs opacity-50"><span>© Find Your Santa</span></div>
         <div aria-hidden className="select-none whitespace-nowrap text-center font-hero text-[22vw] leading-[0.8] text-white/[0.07]">Find Your Santa</div>
       </footer>
       </div>
