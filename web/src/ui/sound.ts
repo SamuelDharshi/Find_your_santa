@@ -14,12 +14,14 @@ function wav(notes: Note[], rate = 22050): string {
     const nlen = Math.floor(n.d * rate);
     for (let i = 0; i < nlen; i++) {
       const t = i / rate;
-      const env = Math.min(1, i / (rate * 0.005)) * Math.exp(-1.6 * (i / nlen));
+      // soft attack, gentle decay, and a release that reaches exactly zero so notes never click at their edges
+      const rel = Math.min(1, (nlen - i) / (rate * 0.03));
+      const env = Math.min(1, i / (rate * 0.012)) * Math.exp(-1.6 * (i / nlen)) * rel * rel * (3 - 2 * Math.min(1, rel));
       let s: number;
       if (n.type === "noise") s = Math.random() * 2 - 1;
       else if (n.type === "tri") s = (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * n.f * t));
-      else s = Math.sin(2 * Math.PI * n.f * t);
-      pcm[t0 + i] = Math.max(-1, Math.min(1, s * env * (n.v ?? 0.4))) * 32767;
+      else s = Math.sin(2 * Math.PI * n.f * t) + 0.25 * Math.sin(4 * Math.PI * n.f * t);
+      pcm[t0 + i] = Math.max(-1, Math.min(1, (s / 1.25) * env * (n.v ?? 0.4))) * 32767;
     }
     t0 += nlen;
   }
@@ -75,7 +77,7 @@ export function play(name: keyof typeof DEFS) {
 }
 export function startMusic() {
   if (typeof window === "undefined" || music) return;
-  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.7 });
+  music = new Howl({ src: [wav(LOOP)], format: ["wav"], loop: true, volume: 0.5 });
   if (!useSound.getState().muted) music.play();
 }
 export function applyMute() { Howler.mute(useSound.getState().muted); }
